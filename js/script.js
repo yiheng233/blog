@@ -1,3 +1,49 @@
+(function () {
+  const root = document.documentElement;
+  const preference = window.matchMedia('(prefers-color-scheme: dark)');
+  const storageKey = 'blog-color-scheme';
+  let selected;
+
+  try {
+    const saved = window.localStorage.getItem(storageKey);
+    if (saved === 'light' || saved === 'dark') selected = saved;
+  } catch (error) {
+    // The theme still works when storage is disabled.
+  }
+
+  if (selected) root.dataset.theme = selected;
+
+  const nav = document.getElementById('sub-nav');
+  if (!nav) return;
+
+  const search = document.querySelector('.search-form-submit');
+  if (search) search.setAttribute('aria-label', 'Search');
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'theme-toggle';
+  toggle.textContent = '深色';
+  toggle.setAttribute('aria-label', '深色模式');
+
+  const dark = () => selected ? selected === 'dark' : preference.matches;
+  const refresh = () => toggle.setAttribute('aria-pressed', String(dark()));
+
+  toggle.addEventListener('click', () => {
+    selected = dark() ? 'light' : 'dark';
+    root.dataset.theme = selected;
+    refresh();
+    try {
+      window.localStorage.setItem(storageKey, selected);
+    } catch (error) {
+      // Keep the preference for this page.
+    }
+  });
+
+  preference.addEventListener('change', refresh);
+  refresh();
+  nav.appendChild(toggle);
+})();
+
 (function($){
   // Search
   var $searchWrap = $('#search-form-wrap'),

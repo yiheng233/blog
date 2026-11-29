@@ -6,7 +6,7 @@
   <link href="http://blog.yiheng233.com/atom.xml" rel="self"/>
   
   <link href="http://blog.yiheng233.com/"/>
-  <updated>2023-04-16T18:55:36.430Z</updated>
+  <updated>2026-11-29T20:56:29.000Z</updated>
   <id>http://blog.yiheng233.com/</id>
   
   <author>
@@ -16,6 +16,15 @@
   
   <generator uri="https://hexo.io/">Hexo</generator>
   
+  <entry>
+    <title>无墙无限等球堆积的严格堵塞：D₈ 与 FCC 的形式化检验</title>
+    <link href="https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/"/>
+    <id>https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/</id>
+    <published>2026-11-29T20:56:29.000Z</published>
+    <updated>2026-11-29T20:56:29.000Z</updated>
+    <summary type="text">以同一份 D₈ 饱和非超均匀堆积和完整 FCC 为例，比较逐时材料窗体积、绝对通量和周期试验的严格堵塞结论，并说明与 2003 年原猜想之间仍待证明的覆盖关系。</summary>
+  </entry>
+
   <entry>
     <title>mergesort</title>
     <link href="http://blog.yiheng233.com/2023/04/16/mergesort/"/>

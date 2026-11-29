@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+
+
+  <title>无墙无限等球堆积的严格堵塞：D₈ 与 FCC 的形式化检验 | yiheng233&#39;s blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="以同一份 D₈ 饱和非超均匀堆积和完整 FCC 为例，比较逐时材料窗体积、绝对通量和周期试验的严格堵塞结论，并说明与 2003 年原猜想之间仍待证明的覆盖关系。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="无墙无限等球堆积的严格堵塞：D₈ 与 FCC 的形式化检验">
+<meta property="og:url" content="https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/">
+<meta property="og:site_name" content="yiheng233&#39;s blog">
+<meta property="og:description" content="以同一份 D₈ 饱和非超均匀堆积和完整 FCC 为例，比较逐时材料窗体积、绝对通量和周期试验的严格堵塞结论，并说明与 2003 年原猜想之间仍待证明的覆盖关系。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-29T20:56:29.000Z">
+<meta property="article:modified_time" content="2026-11-29T20:56:29.000Z">
+<meta property="article:author" content="yiheng233">
+<meta property="article:tag" content="数学">
+<meta name="twitter:card" content="summary">
+
+    <link rel="alternate" href="/atom.xml" title="yiheng233's blog" type="application/atom+xml">
+
+
+    <link rel="shortcut icon" href="/favicon.png">
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css">
+
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+
+
+<meta name="generator" content="Hexo 6.3.0"><link rel="canonical" href="https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/">
+  <style>
+    #post-torquato-stillinger-wall-free-jamming .paper-formula,
+    #post-torquato-stillinger-wall-free-jamming .paper-table,
+    #post-torquato-stillinger-wall-free-jamming math[display="block"] { max-width: 100%; overflow-x: auto; }
+    #post-torquato-stillinger-wall-free-jamming .paper-formula { margin: 1.25em 0; text-align: center; }
+    #post-torquato-stillinger-wall-free-jamming code { overflow-wrap: anywhere; }
+    #post-torquato-stillinger-wall-free-jamming th, #post-torquato-stillinger-wall-free-jamming td { padding-right: .75em; text-align: left; }
+  </style>
+</head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">yiheng233&#39;s blog</a>
+      </h1>
+
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">all passages follow cc-by-4.0</a>
+        </h2>
+
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+
+          <a class="main-nav-link" href="/">Home</a>
+
+          <a class="main-nav-link" href="/archives">Archives</a>
+
+      </nav>
+      <nav id="sub-nav">
+
+
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://blog.yiheng233.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main">
+<article id="post-torquato-stillinger-wall-free-jamming" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/29/torquato-stillinger-wall-free-jamming/" class="article-date">
+      <time class="dt-published" datetime="2026-11-29T20:56:29.000Z" itemprop="datePublished">2026-11-29</time>
+    </a>
+  </div>
+  <div class="article-inner">
+    <header class="article-header">
+      <h1 class="p-name article-title" itemprop="headline name">无墙无限等球堆积的严格堵塞：D₈ 与 FCC 的形式化检验</h1>
+    </header>
+    <div class="e-content article-entry" itemprop="articleBody">
+      <h2 id="abstract">摘要</h2>
+<p>同一个无限等球堆积，在不同的整体体积检验下，可以得到相反的刚性判定。本文研究一份以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 为整数骨架的固定、饱和、非超均匀堆积，并以完整的三维面心立方堆积（FCC）作校验。在逐时充分大的规范材料窗实际体积不增的条件下，两者都存在全程无重叠的精确解堵路径。要求所有固定下角点的近立方窗相对仿射标尺的绝对体积差趋零时，两者都全程刚性。同一份 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 还可由严格堵塞的有限周期样本逼近，且无限极限存在固定框架的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 松动。本文给出各检验的精确量词、主要证明、双内核核验记录以及它们与 2003 年猜想之间仍待证明的关系。</p>
+<p><strong>关键词</strong>　严格堵塞、超均匀性、等球堆积、材料体积、形式化验证</p>
+<details class="paper-contents">
+  <summary>论文目录</summary>
+  <ol>
+    <li><a href="#conjecture">原猜想与记号</a></li>
+    <li><a href="#packing">同一份饱和非超均匀见证</a></li>
+    <li><a href="#material-windows">逐时大窗的精确解堵</a></li>
+    <li><a href="#absolute-flux">逐角点的绝对体积通量</a></li>
+    <li><a href="#periodic-limits">周期极限与其他刚性检验</a></li>
+    <li><a href="#coverage">原猜想还缺的覆盖关系</a></li>
+    <li><a href="#formal-verification">形式化核验</a></li>
+  </ol>
+</details>
+<h2 id="conjecture">1. 原猜想与记号</h2>
+<p>Torquato 与 Stillinger 在 2003 年提出，所有严格堵塞、饱和的无限等球堆积都超均匀。这里沿用球形观测窗的空间方差表述。设 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>R</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math> 是以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 为中心、半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> 的球内的球心数，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow></math> 是在一个固定堆积上对观测中心取空间平均极限所得的方差。超均匀性要求 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mo>/</mo><msup><mi>R</mi><mi>d</mi></msup><mo>→</mo><mn>0</mn></mrow></math>。文中的 FCC 是严格堵塞的周期例子。原文排除体积不增的整体形变，包括剪切。其参考文献 44 在有限系统中施加均匀的边界应变。2025 年 Torquato 与 Kim 的重述将有限球群重排与保持不可穿透的体积不增形变列为两项。［1–4］</p>
+<p>本文的标号路径记为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>↦</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> 是原球心，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math>。除一维例子另行归一化外，球的直径为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。逐标号连续指每个固定 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> 的轨迹连续。全程无重叠指每一时刻、每对不同原标号的距离至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。刚体运动有共同的旋转与平移。只要一对原球心的距离发生变化，就得到非刚体路径。</p>
+<h2 id="packing">2. 同一份饱和非超均匀见证</h2>
+<p>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>d</mi></msub><mo>=</mo><mo stretchy="false">{</mo><mi>z</mi><mo>∈</mo><msup><mi mathvariant="double-struck">Z</mi><mi>d</mi></msup><mi>:</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>z</mi><mi>i</mi></msub><mo>∈</mo><mn>2</mn><mi mathvariant="double-struck">Z</mi><mo stretchy="false">}</mo></mrow></math>。本文的完整 FCC 就是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow></math>。八维堆积保留整个整数骨架 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math>，并在半格位置 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>z</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math> 加球。默认占据偶坐标和的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math>。在每个地址 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>∈</mo><msup><mi mathvariant="double-struck">Z</mi><mn>8</mn></msup></mrow></math>，可以占据原本空置的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo stretchy="false">(</mo><mn>6</mn><mi>k</mi><mo>+</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></math>，同时移去它在半格单位步图中的十六个邻居。开关的支撑互相分离。以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>b</mi></msub></mrow></math> 表示开关表 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> 对应的堆积。</p>
+<p><strong>命题 1（几何与数目涨落）</strong>　每个 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>b</mi></msub></mrow></math> 都是分离且饱和的。存在一份固定开关表 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mo>*</mo></msub></mrow></math>，对每个实数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>≥</mo><mn>96</mn></mrow></math>，其空间方差满足</p>
+<div class="paper-formula" id="eq-1"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mfrac><mrow><mn>225</mn></mrow><mrow><mn>4</mn><mi>&#x000B7;</mi><msup><mn>48</mn><mn>8</mn></msup></mrow></mfrac><msup><mi>R</mi><mn>8</mn></msup><mo>&#x0002E;</mo></mrow></math><span class="paper-equation-number">（1）</span></div>
+<p>这份固定实现同时具有原归档中的有限残差刚性。特别地，固定其余球后，任意有限球群均无法沿精确无重叠的连续路径重排。</p>
+<p><strong>证明。</strong> 同一整数骨架内的距离下界由偶校验给出。骨架点与半整数点的每个坐标至少相差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></math>，所以距离平方至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math>。两个不同半格点只有相差一个整数单位步时才可能过近。默认占据、开关删除规则及开关之间的间隔，排除了该情形。</p>
+<p>对任意 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mn>8</mn></msup></mrow></math> 逐坐标取最近整数，记最大误差为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>≤</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></math>。若所得整数点的和为偶数，距离平方至多为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><msup><mi>M</mi><mn>2</mn></msup></mrow></math>。若和为奇数，在一个最大误差坐标改取另一侧整数，距离平方至多为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><msup><mi>M</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>M</mi></mrow></math>。两个上界在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&lt;</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></math> 时均严格小于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math>。达到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math> 必须每一坐标都在半整数处。半格图上每个未占据的偶点都与打开的开关相邻。若一个未占据奇点的两个对向邻居均被删除，负责删除的开关间距至多为四个单位，故是同一个开关。两个对向邻居唯一的共同单位步邻居正是该奇点，这与它未占据矛盾。因此每个未占据的半格点离一个占据点至多一个单位，饱和性成立。</p>
+<p>窗若完整覆盖一个开关的支撑，打开开关使计数改变 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>−</mo><mn>16</mn><mo>=</mo><mo>−</mo><mn>15</mn></mrow></math>。在固定观测相位下，独立公平开关对条件方差的贡献分别为计数系数平方的四分之一。半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>≥</mo><mn>96</mn></mrow></math> 的球窗至少容纳 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mi>R</mi><mo>/</mo><mn>48</mn><msup><mo stretchy="false">)</mo><mn>8</mn></msup></mrow></math> 个完整支撑，故得到式（1）的下界。归档证明用空间遍历及实半径扩充把随机计数结论落实到同一个固定实现 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mo>*</mo></msub></mrow></math>。有限残差定理还允许连续的不增容仿射框架及逐时有限、按上确界范数连续的余位移。对于一个固定的有限活动集，逐标号连续已给出所需的范数连续。后文所有关于原见证的结论均应用于此处的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mo>*</mo></msub></mrow></math>。［8］</p>
+<h2 id="material-windows">3. 逐时大窗的精确解堵</h2>
+<p>从原整数骨架取 Delaunay 胞，对每个胞使用其面重心的旗剖分。运动后，参考面的新重心取该面原顶点的现时球心的算术平均。在固定的参考旗单纯形上线性插值，得到规范材料图 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub></mrow></math>。要求 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub></mrow></math> 是全空间同胚，且每个旗单纯形上的仿射线性部分有正行列式。八维装饰球仍逐个纳入球距约束。材料图由整数骨架决定，装饰球可以离开原来的材料胞。面重心和旗剖分的体积公式有有限堆积刚性研究的先例。［6］</p>
+<p>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>n</mi></msub></mrow></math> 为锚点位于居中阶乘尺度立方窗内的完整参考胞的并。下面比较真实的 Lebesgue 像体积，量词为</p>
+<div class="paper-formula" id="eq-2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02200;</mo><mi>t</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo><mtext>&#x000A0;</mtext><mo>&#x02203;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mtext>&#x000A0;</mtext><mo>&#x02200;</mo><mi>n</mi><mo>&#x02265;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mo>vol</mo><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msub><mo>vol</mo><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math><span class="paper-equation-number">（2）</span></div>
+<p>式（2）把每个窗的体积和自己的初始值比较，并允许每个时刻单独选取阈值。窗口只用来测量。定义没有固定边界球，也没有要求原接触长度共用一个时间连续模量。</p>
+<p><strong>定理 2（规范材料窗下的解堵）</strong>　原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mrow><msub><mi>b</mi><mo>*</mo></msub></mrow></msub></mrow></math> 与完整 FCC 都有从原位出发、逐标号连续、全程无重叠的路径。其规范材料图逐时保向嵌入，且满足式（2）。终点的一对原接触的距离平方，在八维由 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math> 变为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn></mrow></math>，在 FCC 中由 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math> 变为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>128</mn></mrow></math>。</p>
+<p><strong>八维构造。</strong> 选取位置按二次间距增长的远处条带，并为每条带配一个按四次间距排布的横向停车缝。先在法向拉开条带内的球层。在净空中，将该带的半格装饰球逐个送入停车缝的不同槽位。每次移动可分为坐标线段，分别由层间净空、横向缝宽和槽位间距保证无重叠。在骨架改位、装饰球已清出的情况下，条带可用两个半宽接缝缩合。闭合后的局部骨架借助 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mn>8</mn></msub><mo>=</mo><msub><mi>D</mi><mn>8</mn></msub><mo>∪</mo><mo stretchy="false">(</mo><msub><mi>D</mi><mn>8</mn></msub><mo>+</mo><mi>h</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow></math> 的格点分离核对。开口、改位及收拢三段分别检查球对约束。横向开缝以小步改变斜率，规范旗的保向性通过独立的行列式估计保证。</p>
+<p>把第 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> 条带的局部操作放在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>/</mo><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mn>1</mn><mo>/</mo><mi>m</mi><mo stretchy="false">]</mo></mrow></math>。每个固定原标号在足够接近零时未受远处操作影响。每个正时刻，足够远的条带已经完成，同一时刻至多一带处于活动阶段。对尺度为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> 的大窗，已缩合的行数提供 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Ω</mi><mo stretchy="false">(</mo><msup><mi>R</mi><mn>7</mn></msup><msup><mi>R</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow></math> 的体积减少。停车缝产生至多 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>R</mi><mn>7</mn></msup><msup><mi>R</mi><mrow><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msup><mo stretchy="false">)</mo></mrow></math> 的增加，活动带产生至多 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>R</mi><mn>7</mn></msup><mo stretchy="false">)</mo></mrow></math> 的增加。由于旗内部的像互不相交，正行列式之和给出实际体积，故得式（2）。这一构造对所有开关表都成立，因而适用于原见证。</p>
+<p><strong>FCC 构造。</strong> 按 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mn>111</mn><mo stretchy="false">)</mo></mrow></math> 方向将完整 FCC 分层，再以连续层组成块。先拉开活动块的层间距，随后把不同层的一个切向整数坐标分配到互异的二进制剩余类，使同块不同层的该坐标至少相差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math>，最后缩小块内法向层距。块之间保持足以分离球的正间隔，层内则由切向伸缩保距下界。写 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mo>+</mo><msub><mi>p</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>/</mo><mn>2</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><mn>2</mn><mi>H</mi><mo>/</mo><mn>3</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn><mi>H</mi><mo>/</mo><mn>3</mn></mrow></math>。层 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> 的坐标运动形如 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>H</mi><mo stretchy="false">)</mo><mo>↦</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mi>k</mi></msub><mi>X</mi><mo>+</mo><msub><mi>b</mi><mi>k</mi></msub><mo>,</mo><mi>Y</mi><mo>,</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></math>。在相邻层的规范旗上，仿射行列式为</p>
+<div class="paper-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><msub><mi>a</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>c</mi><msub><mi>a</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo minsize="1.2em" maxsize="1.2em">)</mo><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mn>0</mn><mo>&#x02264;</mo><mi>c</mi><mo>&#x02264;</mo><mn>1</mn><mo>&#x0002E;</mo></mrow></math></div>
+<p>切向系数为正且高度严格递增，故各旗保向。固定时刻除有限个块外，可以对两侧已经完成的层块重复估计体积。每块的行列式总预算足够小，因而实际体积最终小于参考体积。运动同样从无穷远开始。端点一条原同层接触的长度扩大为八倍。完整 FCC 因此提供了式（2）的反检验。经典可变周期胞在每个时刻比较胞行列式，这条运动在不同层给同一个切向平移向量不同的伸缩，无法共用任何满秩参考周期格。［5，8］</p>
+<p>半格笛卡尔剖分还提供一项独立校验。以全体原球心为插值节点时，两个堆积各有另一条满足相应逐时实际窗上限的保向、全程无重叠路径，打开的原接触距离平方都由 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math> 变为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1025</mn></mrow></math>。这说明仅要求材料图携带全部原球心，仍能容许上述类型的异常。［8］</p>
+<h2 id="absolute-flux">4. 逐角点的绝对体积通量</h2>
+<p>换用近立方窗 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>β</mi><mo>,</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math>。其锚点落在固定下角 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>∈</mo><msup><mi mathvariant="double-struck">Z</mi><mi>d</mi></msup></mrow></math> 与边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>+</mo><msub><mi>β</mi><mi>i</mi></msub></mrow></math> 给出的半开盒内，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>β</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math>。对每时刻给定标量 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>≤</mo><msub><mi>λ</mi><mi>t</mi></msub><mo>≤</mo><mn>1</mn></mrow></math>，例如一个仿射标尺的绝对行列式。要求</p>
+<div class="paper-formula" id="eq-3"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>lim</mo><mrow><mi>n</mi><mo>&#x02192;</mo><mo>&#x0221E;</mo></mrow></msub><mo minsize="1.2em" maxsize="1.2em">[</mo><msub><mo>vol</mo><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>&#x003B2;</mi><mo>&#x0002C;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mi>t</mi></msub><msub><mo>vol</mo><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>&#x003B2;</mi><mo>&#x0002C;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math><span class="paper-equation-number">（3）</span></div>
+<p>对每个固定的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>β</mi></mrow></math> 成立。这里保留体积差的绝对尺度，且没有要求标尺是球心的实际远场。</p>
+<p><strong>定理 3（通量刚性）</strong>　原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mrow><msub><mi>b</mi><mo>*</mo></msub></mrow></msub></mrow></math> 与完整 FCC 的逐标号连续、全程无重叠路径，若从初始位置出发、规范材料图逐时为保向同胚并满足式（3），则全程为共同的保向刚体运动，且 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>λ</mi><mi>t</mi></msub><mo>=</mo><mn>1</mn></mrow></math>。</p>
+<p><strong>证明的局部化步骤。</strong> 固定 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>，令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math> 为锚点 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> 下全部参考胞的实际总体积减去其参考总体积的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>λ</mi><mi>t</mi></msub></mrow></math> 倍。对八维规范材料窗，正向旗与内部公共面抵消还把这个实际差写成边界棱柱的有向体积和。令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>i</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>S</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mi>I</mi><mo>+</mo><msub><mi>T</mi><mi>i</mi></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msubsup><mi>T</mi><mi>i</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow></math>。恒等式</p>
+<div class="paper-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>S</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x02212;</mo><msub><mi>T</mi><mi>i</mi></msub><msubsup><mi>S</mi><mi>n</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><mi>I</mi></mrow></math></div>
+<p>在各坐标上相乘，将 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math> 精确表示成 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>d</mi></msup></mrow></math> 个近立方窗体积差的交替和。每一项的下角点固定且边长为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> 或 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>，故都由式（3）趋零。于是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math>，整体极限变成了每一个锚点的局部总量等式。</p>
+<p>在参考刚体轨道附近，原接触不可缩短使 FCC 的正四面体、正八面体和八维的半立方胞、正交多胞体具有局部体积强制性。逐标号连续与锚点总量不增把每个局部胞组锁在初始刚体轨道上。规范插值在每个这样的胞内是等距映射。沿线段拼接局部的距离上界，再对逆同胚作同样估计，得到全局等距性。八维装饰球由同一骨架框架中的原接触约束锁定。比较任意正体积参考胞组即得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>λ</mi><mi>t</mi></msub><mo>=</mo><mn>1</mn></mrow></math>。［8］</p>
+<p><strong>条件的独立性。</strong> 在直线上放直径为一、球心间距为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></math> 的等球，只将原点球移到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mn>8</mn></mrow></math>。全程精确分离且饱和。按相邻球心分段线性插值，充分大的中心区间 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>−</mo><mi>R</mi><mo>,</mo><mi>R</mi><mo stretchy="false">]</mo></mrow></math> 作为集合保持不变，但区间 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>3</mn><mi>n</mi><mo>/</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math> 的像增容恰为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>/</mo><mn>8</mn></mrow></math>。这个精确有限运动说明，中心材料窗的容积恒等不足以推出逐角点通量。</p>
+<p>原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mrow><msub><mi>b</mi><mo>*</mo></msub></mrow></msub></mrow></math> 的另一个校验是固定框架的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 松动。其余位移按上确界范数随时间连续，并且在每个固定时刻于空间无穷远趋零。短时间内规范插值仍是保向同胚，中心大窗的实际体积比趋于一，且有原接触被打开。由定理 3，这条路径必违反某个时刻、固定下角点和边长组合的绝对通量条件。这里的渐消路径与定理 2 通过稀疏重排得到的路径是两个不同的构造。［8］</p>
+<h2 id="periodic-limits">5. 周期极限与其他刚性检验</h2>
+<p><strong>定理 4（周期样本的方差）</strong>　对原见证有严格堵塞的有限可变周期胞样本。设第 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> 个样本的边长为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>n</mi></msub><mo>=</mo><mn>6</mn><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>，以均匀分布于整个周期胞的中心计算实际球数的方差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow></math>。则每个固定半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> 都有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mo>→</mo><mi>V</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow></math>。进一步存在一列指标 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>k</mi></msub></mrow></math>，使 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mo>+</mo><mn>96</mn></mrow></math> 满足</p>
+<div class="paper-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>R</mi><mi>k</mi></msub></mrow><mrow><msub><mi>L</mi><mrow><msub><mi>n</mi><mi>k</mi></msub></mrow></msub></mrow></mfrac><mo>&#x02192;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>V</mi><mrow><msub><mi>n</mi><mi>k</mi></msub></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mfrac><mrow><mn>225</mn></mrow><mrow><mn>8</mn><mi>&#x000B7;</mi><msup><mn>48</mn><mn>8</mn></msup></mrow></mfrac><msubsup><mi>R</mi><mi>k</mi><mn>8</mn></msubsup><mo>&#x0002E;</mo></mrow></math></div>
+<p>周期样本由原开关表的有限块重复得到。对固定半径，远离周期接缝的观察中心所得计数与原堆积一致，接缝区域占比趋零，故一阶和二阶空间矩均收敛。结合式（1）逐半径选择足够大的周期样本，就得到上述同时趋大的尺度。严格周期胞刚性和方差的传递，与同一个无限极限存在固定框架 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 松动同时成立。［8］</p>
+<p>归档还核验了以下与覆盖问题直接相关的结论。［8］</p>
+<ul>
+<li><strong>正接触虚功。</strong> 对逐时渐消的骨架余位移，若各原接触方向的正投影差有全时段共同的可求和上界，则在连续且不增容的仿射远场下，两种堆积均刚性。沿双向接触线的望远镜和控制单线投影，再以横截线族的乘积得到平方可和位移界。原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 松动逐线有符号总功趋零，至少一个方向的全空间正功发散。</li>
+<li><strong>连续构型响应。</strong> 若骨架相对位移对开关构型连续且平移协变，并可由一份试样的轴向长射线读出行列式不超过一的仿射矩阵，则在定理规定的稠密比较族全程可行条件下，原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 全标号刚性。闭合矩形上的位移加法恒等式给出共同漂移，并推出精确的周期相容性。构型响应的连续性是这个结果的独立假设。</li>
+<li><strong>有限紧盒与应力。</strong> 完整 FCC 的正整数半宽立方截取，在可变仿射实体盒内保持整球包含、无重叠和盒体积不增时，全体球心随刚体运动。另一方面，原饱和非超均匀 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 的全部原接触拥有一致严格正的平衡权重，同时仍存在固定框架 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 松动。</li>
+<li><strong>一维情形。</strong> 饱和且局部堵塞的一维球心集是等距整数格的平移。若相邻球心间留有多余间隔，可以移动单球，故局部堵塞迫使每个间隔达到直径。区间计数与按密度计算的值相差至多一，数目方差一致有界。因此一维原命题成立。</li>
+</ul>
+<h2 id="coverage">6. 原猜想还缺的覆盖关系</h2>
+<p>原文及参考文献支持有限重排与宏观边界应变的区分。周期和硬壁有限试验各有指定的体积。推广到无墙非周期无限路径时，需要独立证明原意中的“整体形变”可由某个精确检验完整覆盖。式（2）允许连完整 FCC 都解堵的非周期路径。式（3）能保留 FCC 和原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 的刚性，却要求逐锚点的绝对体积控制。周期样本可以传递统计量，但定理 4 同时给出了无限极限的精确松动。2021 年提出的无缺陷版本另对堆积本身提出要求，并区分饱和与无缺陷。［1–5，7］</p>
+<p>因此，<strong>这些成果尚未判定维数至少为二的 2003 年原猜想</strong>。下一条具体的数学命题是确定原文的无限运动类，并证明它如何处理恒等远场下的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 路径。若这类精确路径被纳入解堵，原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 不满足严格堵塞。若文献支持排除它，仍需证明充分的覆盖关系，才能把某个条件刚性定理用于原猜想。</p>
+<h2 id="formal-verification">7. 形式化核验</h2>
+<p>源码以 Lean 4.28.0 和锁定的 Mathlib 构建。每组根声明导出为一份 NDJSON，再分别由官方 Lean 4.36.0 与 Rust Nanoda 0.4.17 重放。十组证书均通过，根声明所用的公理限于 <code>propext</code>、<code>Classical.choice</code> 与 <code>Quot.sound</code>。规范材料窗的两条全程路径通过的是同一份端到端导出。</p>
+<div class="paper-table"><table>
+<thead>
+<tr>
+<th>导出</th>
+<th>内容</th>
+<th style="text-align:right">Nanoda 核验声明数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CanonicalEndToEndAudit</code></td>
+<td>原 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 与 FCC 的完整规范材料窗路径</td>
+<td style="text-align:right">57,909</td>
+</tr>
+<tr>
+<td><code>NearCubeFluxCoverage</code></td>
+<td>两种堆积的通量刚性与反检验</td>
+<td style="text-align:right">61,400</td>
+</tr>
+<tr>
+<td><code>D8PatternResponse</code></td>
+<td>构型响应、周期相容与同一见证的条件刚性</td>
+<td style="text-align:right">58,922</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一组未经压缩的 NDJSON 的 SHA-256 为 <code>ee38dc2b634f7764d4cbdbc8674b45537daa1a49777808fdb1826d6d4b6cbc3c</code>。具有仓库访问权限的读者可下载全部证书，并按归档中的根声明、工具版本、日志和校验值复核。［8］</p>
+<h2 id="acknowledgment">致谢</h2>
+<p>感谢 B 站创作者 <strong>想食云吞面</strong> 公开报道并记录了促成这项工作的早期观察。<a href="https://www.bilibili.com/video/BV1Gc17zvEMV/">B 站原视频</a></p>
+<h2 id="references">参考文献与证明归档</h2>
+<ol>
+<li>S. Torquato、F. H. Stillinger，《Local density fluctuations, hyperuniformity, and order metrics》，<em>Physical Review E</em> 68，041113（2003），§V.A。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">原文</a></li>
+<li>原文参考文献 44 的两项。S. Torquato、F. H. Stillinger，《Multiplicity of generation, selection, and classification procedures for jammed hard-particle packings》（2001）。S. Torquato、A. Donev、F. H. Stillinger，《Breakdown of elasticity theory for jammed hard-particle packings》（2003），§2。<a href="https://doi.org/10.1021/jp011960q">2001 年论文</a> · <a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper275.pdf#page=3">2003 年论文</a></li>
+<li>S. Torquato、F. H. Stillinger，《Jammed hard-particle packings: From Kepler to Bernal and beyond》，<em>Reviews of Modern Physics</em> 82，2633–2672（2010），§IV.A。<a href="https://arxiv.org/pdf/1008.2982#page=19">作者稿</a></li>
+<li>S. Torquato、J. Kim，《Existence of nonequilibrium glasses in the degenerate stealthy hyperuniform ground-state manifold》，<em>Soft Matter</em> 21，4898–4907（2025），引言脚注。<a href="https://doi.org/10.1039/D5SM00379B">期刊版</a> · <a href="https://arxiv.org/html/2504.10310v2#S1">可公开阅读的作者稿</a></li>
+<li>A. Donev、S. Torquato、F. H. Stillinger、R. Connelly，《A linear programming algorithm to test for jamming in hard-sphere packings》，<em>Journal of Computational Physics</em> 197，139–166（2004），§4.3。<a href="https://pi.math.cornell.edu/~connelly/pdf/10.1016_j.jcp.2003.11.022.pdf#page=16">论文</a></li>
+<li>A. Bezdek、K. Bezdek、R. Connelly，《Finite and uniform stability of sphere packings》，<em>Discrete &amp; Computational Geometry</em> 20，111–130（1998），引理 2.1.1。<a href="https://connellytensegrity.com/pdf/10.1007_PL00009374.pdf#page=5">论文</a></li>
+<li>S. Torquato，《Structural characterization of many-particle systems on approach to hyperuniform states》，<em>Physical Review E</em> 103，052126（2021），§V。<a href="https://link.aps.org/accepted/10.1103/PhysRevE.103.052126#page=8">作者稿</a></li>
+<li>本文的 Lean 研究快照，固定提交 <code>4cd4b72a8a26b1a1cdf3b0ae3cd1b3dd0a1ee417</code>，原见证基线 <code>1c056359822bc72678e7d2a36a72742518d62c70</code>。<a href="https://github.com/yiheng233/torquato-stillinger-d8/tree/4cd4b72a8a26b1a1cdf3b0ae3cd1b3dd0a1ee417/infinite-research">源码与审计目录（需权限）</a> · <a href="https://github.com/yiheng233/torquato-stillinger-d8/releases/tag/infinite-jamming-research-2026-11">证明证书（需权限）</a></li>
+</ol>
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/" data-id="torquato-stillinger-wall-free-jamming" data-title="无墙无限等球堆积的严格堵塞：D₈ 与 FCC 的形式化检验" class="article-share-link"><span class="fa fa-share" aria-hidden="true"></span> 分享</a>
+    </footer>
+  </div>
+  <nav id="article-nav" aria-label="相邻文章">
+    <a href="/2023/04/16/mergesort/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">mergesort</div>
+    </a>
+  </nav>
+</article>
+</section>
+
+          <aside id="sidebar">
+
+
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/bilibili/" rel="tag">bilibili</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/bilibili-shorten-link/" rel="tag">bilibili shorten-link</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/c-sort-algorithm/" rel="tag">c++ sort algorithm</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo-GitHub-pages/" rel="tag">hexo GitHub-pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/linux/" rel="tag">linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/live/" rel="tag">live</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/pixel-oem-unlock/" rel="tag">pixel oem unlock</a></li></ul>
+    </div>
+  </div>
+
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/bilibili/" style="font-size: 10px;">bilibili</a> <a href="/tags/bilibili-shorten-link/" style="font-size: 10px;">bilibili shorten-link</a> <a href="/tags/c-sort-algorithm/" style="font-size: 10px;">c++ sort algorithm</a> <a href="/tags/hexo-GitHub-pages/" style="font-size: 10px;">hexo GitHub-pages</a> <a href="/tags/linux/" style="font-size: 20px;">linux</a> <a href="/tags/live/" style="font-size: 10px;">live</a> <a href="/tags/pixel-oem-unlock/" style="font-size: 10px;">pixel oem unlock</a>
+    </div>
+  </div>
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/04/">April 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/03/">March 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/01/">January 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">December 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/11/">November 2022</a></li></ul>
+    </div>
+  </div>
+
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+          <li><a href="/2026/11/29/torquato-stillinger-wall-free-jamming/">无墙无限等球堆积的严格堵塞：D₈ 与 FCC 的形式化检验</a></li>
+
+          <li>
+            <a href="/2023/04/16/mergesort/">mergesort</a>
+          </li>
+
+          <li>
+            <a href="/2023/03/19/bilibili-shorten-link-tracker-remover/">bilibili-shorten-link-tracker-remover</a>
+          </li>
+
+          <li>
+            <a href="/2023/01/02/pixel6a-unlock-oem/">pixel6a-unlock-oem</a>
+          </li>
+
+          <li>
+            <a href="/2022/12/27/live-test/">live-test</a>
+          </li>
+
+          <li>
+            <a href="/2022/12/16/bilibili-bv-and-av-convert/">bilibili-bv-and-av-convert</a>
+          </li>
+
+      </ul>
+    </div>
+  </div>
+
+
+</aside>
+
+      </div>
+      <footer id="footer">
+
+  <div class="outer">
+    <div id="footer-info" class="inner">
+
+      &copy; 2024 yiheng233<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+
+    <a href="/" class="mobile-nav-link">Home</a>
+
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+
+</nav>
+
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
