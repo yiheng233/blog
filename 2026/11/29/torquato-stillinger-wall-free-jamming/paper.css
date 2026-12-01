@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; }
+.edition, .companion-nav { font-size: .9em; line-height: 1.7; }
+.companion-nav { margin: 1.4em 0; }
+.paper-formula { overflow-x: auto; padding: .3em 0; }
+.article-entry math[display="block"] { margin: .4em auto; }
+.article-entry code, .article-entry a { overflow-wrap: anywhere; }
+.catalog-search { width: 100%; max-width: 36em; background: transparent; color: inherit; font: inherit; border: 1px solid #888; border-radius: .3em; padding: .5em; }
+.catalog-list details { margin: .8em 0; }
+.catalog-list summary { cursor: pointer; overflow-wrap: anywhere; }
+.catalog-list pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .8em; }
+@media print {
+  #header, #footer, #sidebar, #mobile-nav, .article-footer, #article-nav, .paper-contents, .companion-nav, .theme-toggle, #theme-toggle { display: none !important; }
+  html, body, #container, .article-inner, .article-entry, #main, .outer { background: white !important; color: black !important; box-shadow: none !important; }
+  body, #container, .outer, #main, .article { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; float: none !important; }
+  .article-entry, .article-header { padding: 0 !important; }
+  h1,h2,h3 { break-after: avoid; } .paper-formula, tr, math { break-inside: avoid; }
+  p { orphans: 3; widows: 3; } a { color: #222 !important; }
+  @page { size: A4; margin: 18mm 17mm; }
+}

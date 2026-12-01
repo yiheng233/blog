@@ -6,7 +6,7 @@
   <link href="http://blog.yiheng233.com/atom.xml" rel="self"/>
   
   <link href="http://blog.yiheng233.com/"/>
-  <updated>2026-11-29T21:31:42.000Z</updated>
+  <updated>2026-12-01T07:40:00.000Z</updated>
   <id>http://blog.yiheng233.com/</id>
   
   <author>
@@ -21,8 +21,8 @@
     <link href="https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/"/>
     <id>https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/</id>
     <published>2026-11-29T20:56:29.000Z</published>
-    <updated>2026-11-29T21:31:42.000Z</updated>
-    <summary type="text">以同一份 D₈ 饱和非超均匀堆积和完整 FCC 为例，比较逐时材料窗体积、绝对通量和周期试验的严格堵塞结论，并说明与 2003 年原猜想之间仍待证明的覆盖关系。</summary>
+    <updated>2026-12-01T07:40:00.000Z</updated>
+    <summary type="text">在同一份固定的八维等球堆积上，球窗计数方差有体积阶下界，任何有限球群都不能重排，仍存在固定远场、打开原接触的光滑运动。本文用完整 FCC 校验无墙形变的不同定义，并给出有限周期复制的体积代价与原猜想尚缺的覆盖命题。</summary>
   </entry>
 
   <entry>

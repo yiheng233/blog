@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+
+
+  <title>周期试样的制备、空位与接缝 | yiheng233&#39;s blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="等球数制样、全程饱和、固定周期、初始配准偏差与整胞重现。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="周期试样的制备、空位与接缝">
+<meta property="og:url" content="https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/trials.html">
+<meta property="og:site_name" content="yiheng233&#39;s blog">
+<meta property="og:description" content="等球数制样、全程饱和、固定周期、初始配准偏差与整胞重现。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-29T20:56:29.000Z">
+<meta property="article:modified_time" content="2026-12-01T07:40:00.000Z">
+<meta property="article:author" content="yiheng233">
+<meta property="article:tag" content="数学">
+<meta name="twitter:card" content="summary">
+
+    <link rel="alternate" href="/atom.xml" title="yiheng233's blog" type="application/atom+xml">
+
+
+    <link rel="shortcut icon" href="/favicon.png">
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css">
+
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+
+
+<meta name="generator" content="Hexo 6.3.0"><link rel="canonical" href="https://blog.yiheng233.com/2026/11/29/torquato-stillinger-wall-free-jamming/trials.html">
+  <style>
+    #post-torquato-stillinger-wall-free-jamming .paper-formula,
+    #post-torquato-stillinger-wall-free-jamming .paper-table,
+    #post-torquato-stillinger-wall-free-jamming math[display="block"] { max-width: 100%; overflow-x: auto; }
+    #post-torquato-stillinger-wall-free-jamming .paper-formula { margin: 1.25em 0; text-align: center; }
+    #post-torquato-stillinger-wall-free-jamming code { overflow-wrap: anywhere; }
+    #post-torquato-stillinger-wall-free-jamming th, #post-torquato-stillinger-wall-free-jamming td { padding-right: .75em; text-align: left; }
+  </style>
+<link rel="stylesheet" href="paper.css">
+</head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">yiheng233&#39;s blog</a>
+      </h1>
+
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">all passages follow cc-by-4.0</a>
+        </h2>
+
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+
+          <a class="main-nav-link" href="/">Home</a>
+
+          <a class="main-nav-link" href="/archives">Archives</a>
+
+      </nav>
+      <nav id="sub-nav">
+
+
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://blog.yiheng233.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main">
+<article id="post-torquato-stillinger-wall-free-jamming" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/29/torquato-stillinger-wall-free-jamming/" class="article-date">
+      <time class="dt-published" datetime="2026-11-29T20:56:29.000Z" itemprop="datePublished">2026-11-29</time>
+    </a>
+  </div>
+  <div class="article-inner">
+    <header class="article-header">
+      <h1 class="p-name article-title" itemprop="headline name">周期试样的制备、空位与接缝</h1>
+    </header>
+    <div class="e-content article-entry" itemprop="articleBody">
+<nav class="companion-nav" aria-label="证明附册"><a href="./">论文正文</a> · <a href="theorems.html">声明索引</a> · <a href="topology.html">上一册</a> · <a href="coverage.html">下一册</a></nav><p>等球数制样、全程饱和、固定周期、初始配准偏差与整胞重现。</p><details class="paper-contents"><summary>本页目录</summary><ul><li><a href="#sec-1">有孤立空位的周期试验能检验哪些运动</a></li><li><a href="#sec-2">同一周期胞内的两种制样与无墙松动</a></li><li><a href="#sec-3">固定粒子总数的无墙试验</a></li><li><a href="#sec-4">制样误差、边界松动与原见证的球窗方差</a></li><li><a href="#sec-5">初始无松动球的等球数、保体积周期试验</a></li><li><a href="#sec-6">固定整个周期胞之后，仍能在等体积变胞中重现原松动</a></li><li><a href="#sec-7">同一份八维松动在固定超胞中的全程重现</a></li><li><a href="#sec-8">整胞球数、实际标号与八维周期晶体对照</a></li></ul></details><h2 id="sec-1">有孤立空位的周期试验能检验哪些运动</h2>
+<h3>试验中具体允许什么</h3>
+<p>取整数坐标和为偶数的晶格，以最近球心距离为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>。任选有限指数周期子群，允许周期胞连续改变形状，要求各时刻的胞体积至多等于初始值。保留球从指定格点出发，逐球连续，不重叠，周期副本随胞矩阵相应移动。没有固定墙。不同试验可选择不同周期、不同保留球集。证明没有要求各试验的接触长度共用一个时间模量，也没有限制远处修改的位移幅度。<a href="theorems.html?q=VacancyTrials">试验条件与核验语句</a></p>
+<p>每个缺失格点的所有最近邻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><msub><mi>e</mi><mi>i</mi></msub><mi>&#x000B1;</mi><msub><mi>e</mi><mi>j</mi></msub></mrow></math> 和轴向第二邻点 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><mn>2</mn><msub><mi>e</mi><mi>i</mi></msub></mrow></math> 都必须保留。任意两个缺失格点的距离严格大于 2 是一个充分条件。此时所有保留球在每个时刻共享同一个保向刚体运动。完整 FCC 对应没有空位的特例。带空位样品只用来检验刚性，删去的球可能可以加回。<a href="theorems.html?q=VacancyTrials">空位条件和距离界</a></p>
+<h3>证明如何从局部传到全程</h3>
+<ol>
+<li>在一个三坐标截面上，缺失 FCC 球原先传递的接触力可以重新分配到十二个最近邻之间的二十四条接触边。加入六个轴向第二邻点后，还能用周围保留点的数据恢复缺失位置所需的一阶约束。<a href="theorems.html?q=VacancyShell">局部精确恒等式</a></li>
+<li>在真实的周期商群上求和，再合并各个坐标截面，得到所有保留接触的一阶约束和非增体积条件迫使度量的一阶变化为零。补回缺失约束后应用完整晶格的刚性。<a href="theorems.html?q=VacancyStress">周期求和</a> · <a href="theorems.html?q=VacancyTangent">缺失位置的延拓</a></li>
+<li>在有限维胞度量和相对位移空间中，初始构型在去掉共同刚体运动后是孤立的。沿连续路径，处于初始相对构型的时刻构成非空的开闭集，由时间区间连通得到全部时刻的结论。被检验的路径无需具有导数。<a href="theorems.html?q=VacancyIsolation">局部孤立性</a> · <a href="theorems.html?q=VacancyPeriodicPath">周期胞全程定理</a></li>
+</ol>
+<h3>对 GitHub 原见证的判定范围</h3>
+<p>在固定提交的同一装饰堆积上，归档路径让原点和指定最近邻的球心距离平方从 2 增到严格大于 2，对每个正时刻都成立。如果一列有限周期试验保留这两个标号，并且只在一个这样的时刻将两球位置逼近正确，那么从某一项起，每项试验中都必须有两个缺失骨架格点，其差是最近邻向量或轴向二步向量。这是对所需修改的必要条件。成对修改能否实现这样的逼近仍需另证。<a href="theorems.html?q=VacancyCoverage">同一见证与两球距离</a> · <a href="https://github.com/yiheng233/torquato-stillinger-d8/tree/1c056359822bc72678e7d2a36a72742518d62c70">固定版本</a></p>
+<p>反方向也有严格结论。如果一条原见证可行运动的每个骨架标号都最终被上述孤立空位试验保留，并在每个时刻被逐点逼近，那么骨架上每对球的距离都保持。原装饰的接触笼继而给出整份见证的刚性。这个定理把需要论证的覆盖关系保留为假设。<a href="theorems.html?q=VacancyCoverage">有覆盖时的整份见证定理</a></p>
+<h3>文献与未证之处</h3>
+<p>2003 年原文要求整体形变（包括剪切）不增加体积，并列出完整 FCC 作为严格堵塞的例子。文中给出的有限模拟使用周期边界。Torquato 2021 年讨论了在 FCC 中制造相距较远的空位再压至堵塞，并区分严格堵塞与饱和；同篇还提出了改用无缺陷条件的另一版本。这为选择空位试验提供了独立依据。两篇文献均未给出把原文允许的每一条无限体系运动化为上述试验极限的定理。原见证按 2003 年原义是否严格堵塞仍待证明。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原文 §V.A</a> · <a href="https://arxiv.org/pdf/2103.14989#page=7">2021 年讨论 §V</a></p>
+<h2 id="sec-2">同一周期胞内的两种制样与无墙松动</h2>
+<h3>观测的范围</h3>
+<p>取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02265;</mo><mn>2000</mn></mrow></math>，内层参考周期为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>6</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>，实际周期胞固定为边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mi>P</mi><mo>&#x0002B;</mo><mn>12</mn><mo>&#x0003D;</mo><mn>6</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> 的正方体或八维立方体。体积始终等于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>L</mi><mi>d</mi></msup></mrow></math>。中心观测立方体的半边长取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>P</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mn>6002</mn></mrow></math>。在初始时刻，从原见证到试样、以及从试样到原见证，在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>R</mi><mo>&#x0002C;</mo><mi>R</mi><msup><mo stretchy="false">]</mo><mi>d</mi></msup></mrow></math> 都能逐个找到同一位置的球心。每个这样配对的标号在整个时间区间都走精确相同的轨迹。与物理胞外面的距离为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mi>R</mi><mo>&#x0003D;</mo><mn>6008</mn></mrow></math>，与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> 无关；观测区所占的体积分数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>R</mi><mo>&#x0002F;</mo><mi>L</mi><msup><mo stretchy="false">&#x00029;</mo><mi>d</mi></msup></mrow></math> 趋于 1。这些常数用于给出显式估计，未经优化。<a href="theorems.html?q=CollarModel">试样与双向匹配的定义</a> · <a href="theorems.html?q=CollarDecision">厚度与极限</a></p>
+<h3>完整 FCC 校验</h3>
+<p>从无墙的完整三维 FCC 出发，所用路径逐球连续、逐时在无穷远位移趋零。两颗起初相切的球在每个正时刻都分开。把这条轨迹限制到不断增大的内窗，全部上述有限周期试验都能精确实现。每个试验从开始到结束使用相同的一组球。将试验与同尺寸的完整 FCC 比较，试验初始时的球数严格较少；这项差异已用有限集之间的严格注入证明。因此在“与同尺寸完整 FCC 初始总球数也必须相同”的检验中，该逼近序列不适用。对于其他制样在相同总球数下能否产生这条路径，此定理没有判定。<a href="theorems.html?q=CollarFCC">完整 FCC 轨迹</a> · <a href="theorems.html?q=CollarDecision">球数严格不等式及准入反例</a></p>
+<h3>原装饰八维见证</h3>
+<p>使用原项目实数半径空间矩事件所选的同一开关表。接到有限试验上的目标函数是原项目的固定框架轨迹，对 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>t</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math> 的整个参数区间成立。原点与原项目指名的最近邻初始球心距离平方为 2，在每个正时刻严格增大；同一对有限标号全程重现这两个球心的位置。<a href="theorems.html?q=CollarOriginal">原见证的选择和运动</a> · <a href="https://github.com/yiheng233/torquato-stillinger-d8/tree/1c056359822bc72678e7d2a36a72742518d62c70">原项目固定提交</a></p>
+<p>相同的外部周期 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math> 同时是一份规范周期近似的真正平移周期。这份近似在相同观测区内与原见证的初始占位完全一致，完整整数骨架仍在，按归档的可变周期胞检验及其各笛卡尔超胞，全程刚性。改变外层初始排布的另一份试样，则可在相同的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math>、相同的球径和相同的内部起点下重现归档松动。两份八维试样尚无相同总球数的核验结论。<a href="theorems.html?q=CollarDecision">两种制样的联合定理</a></p>
+<h3>拼接时如何保证每一对球都不重叠</h3>
+<p>在半开参考胞选代表球，先沿每个周期方向留宽 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>23</mn><mo>&#x0002F;</mo><mn>1000</mn></mrow></math> 的接缝。同一胞中的代表球按原可行轨迹运动；对于不同副本，半整数坐标使原始跨缝边对副本编号的向外投影至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math>。球的位移范数至多 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>250</mn></mrow></math>，所以该接缝给出的距离余量足以抵消两端相对位移。随后用逐坐标的连续、满射、不缩短距离的分段线性映射把周期变成 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math>；映射在观测区恒等，周期从试验开始即固定。<a href="theorems.html?q=CollarCoordinates">坐标映射</a> · <a href="theorems.html?q=CollarTrial">周期与连续性</a> · <a href="theorems.html?q=CollarHardSpheres">全体球对分离</a></p>
+<p>八维任一开关装饰初始覆盖半径不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>11</mn><mo>&#x0002F;</mo><mn>8</mn></mrow></math>。证明分两种情况。若一个坐标距最近整数至多 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>8</mn></mrow></math>，最近偶和格点的平方距离不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>121</mn><mo>&#x0002F;</mo><mn>64</mn></mrow></math>。否则所有坐标都靠近半整数，取一个近邻半整数空隙，其自身或轴向相邻空隙有装饰球，可得到同一覆盖界。加上接缝和位移，并计入坐标映射的伸长，覆盖半径仍严格小于球径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。三维完整 FCC 初始覆盖半径至多 1，亦满足所需上界。<a href="theorems.html?q=CollarCover">八维覆盖半径</a> · <a href="theorems.html?q=CollarHardSpheres">试验每时刻饱和</a></p>
+<h3>对原猜想的含义</h3>
+<p>原文参考文献 [44] 还直接列出 Torquato、Donev 和 Stillinger 同年的力学论文。该文 §2 从具有指定球心的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 球构型出发，明确说周期边界情形下所变形的是底层周期晶格，并强调堵塞类别依赖边界条件。这支持在给定试样上按其原胞和原球群施加变形。对无周期、无墙的一份无限构型，哪些不同的远处制样可以算作同一试样的检验，该段没有给出识别准则。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=25">2003 年原文参考文献 44</a> · <a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper275.pdf#page=3">同年力学论文 §2</a></p>
+<p>2003 年文章将严格堵塞联系到包含剪切在内的非增体积整体形变，并把完整 FCC 列为严格堵塞。2004 年的有限算法针对给定的参考试样，要求周期副本随同一胞矩阵运动，并将胞体积与该试样自身的初始体积比较。作者讨论复制有限周期试样与无限堵塞之间的联系时，将其表述为一种期望，并举出统一稳定性的例子。2025 年脚注分别排除有限粒子群的集体重排和符合硬球约束的非增体积形变。这些文字没有提供允许任意改变远处初始球群再取局部极限的准入定理。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原文 §V.A</a> · <a href="https://pi.math.cornell.edu/~connelly/pdf/10.1016_j.jcp.2003.11.022.pdf#page=16">2004 年 §§2.6、4.3</a> · <a href="https://arxiv.org/html/2504.10310v2#S1">2025 年 Torquato 和 Kim 的脚注</a></p>
+<p>已证的是一个方向的反例：以能被上述试样逼近作为准入的充分理由，就会把完整 FCC 判成可解堵。反过来，原文允许的每条运动是否都能由保持原骨架或保留某种更严格初始数据的有限试验逼近，仍无覆盖定理。改变参考试样的总球数、占位和接触结构，是不同的操作。“固定框架 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 松动算不算原义解堵”与“同一八维见证是否严格堵塞”仍然开放。前述孤立空位的限制</p>
+<h2 id="sec-3">固定粒子总数的无墙试验</h2>
+<h3>完整 FCC 的校验</h3>
+<p>以最近邻球心距离 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math> 为单位，边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>h</mi></mrow></math> 的相容 FCC 胞恰有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>h</mi><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math> 颗球。若周期试样有相同总数，胞体积始终不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>h</mi><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup></mrow></math>，那么每一时刻的数密度都至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math>。由 Kepler 密度上界，它只能在等号处，胞体积也只能保持初值。三维达到最大密度的周期堆积是周期 Barlow 堆积。此处只对周期试样使用等号分类。<a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n3-p01.pdf#page=7">Hales 定理 1.7、1.9</a> · <a href="https://preprint.math.uni-hamburg.de/public/papers/hbm/hbm482.pdf#page=15">Cohn、Kumar、Reiher、Schürmann §5.1 的周期分类与坐标</a></p>
+<p>Barlow 堆积的每一层都是三角晶格，层间水平偏移以三分之一晶格向量为单位。在上述尺度下，任意两球的平方距离乘以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math> 都是整数。各标号连续，因此每对球的距离沿整个时间区间恒定。这里容许试样初态在外层重排，甚至容许各时刻选取不同的堆垛描述和坐标系。取精确匹配越来越大观测区的试验，任意指定的两颗原 FCC 球最终都在同一个观测区中，其距离也恒定。由此得到对完整 FCC 的全路径校验。<a href="theorems.html?q=PopulationFCC">距离的整数性与连续路径</a> · <a href="theorems.html?q=PopulationInventory">FCC 实际胞球数</a> · <a href="theorems.html?q=PopulationExperiment">可变周期胞的校验</a></p>
+<p><strong>形式化边界。</strong> FCC 球数、Barlow 距离公式、连通性论证以及从有限试验到整份 FCC 的推论都在 Lean 中。三维最密上界和周期等号分类来自上述文献，作为两个明列的前提进入 Lean 定理。核验记录不包含这两项深定理自身的形式证明。以下八维构造与两种试验的相反裁决均不依赖这些前提。</p>
+<h3>如何在同一份八维见证上补齐总球数</h3>
+<ol>
+<li>把基准周期胞分成边长 6 的小胞。每个小胞内的球数只取决于该处的布尔开关；打开开关使球数严格减少。按各类小胞精确求和，便可直接比较两种周期的球数。<a href="theorems.html?q=PopulationTiles">分胞与计数</a> · <a href="theorems.html?q=PopulationSwitch">打开开关导致净减少</a></li>
+<li>对原见证本身，其打开开关的小胞在大立方体内有正的密度下界。证明利用它已经满足的所有球窗计数空间矩。若打开的开关在某列大窗中比例趋零，则每个固定半径和阶数的局部计数矩都会逼近全关的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mn>8</mn></msub></mrow></math> 的相应矩，与已有的原矩不能由全周期见证实现的结论矛盾。这里没有重新选择一份满足额外随机典型性的见证。<a href="theorems.html?q=PopulationFrequency">同一份原见证的密度推论</a></li>
+<li>大胞边长增加一个周期步长，需要补偿的球数只按边长的七次方增长。正的开关密度保证存在一个固定厚度和一列趋于无穷的尺寸，使远处边界层里有足够多的开关可调整。选取适当的尺寸处理整数整除性，关闭精确数量的开关，使两种制样的总数相同。<a href="theorems.html?q=PopulationBudget">边界层选择与整数预算</a> · <a href="theorems.html?q=PopulationModels">精确补偿</a></li>
+<li>对补偿后的试样，用已有的逐对分离和覆盖半径估计拼接周期副本。选取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mn>6</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>、物理边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><msub><mi>P</mi><mi>n</mi></msub><mo>&#x0002B;</mo><mn>12</mn><mo>&#x0003D;</mo><msub><mi>P</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math>。存在固定的正整数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>，初始位置受修改的区域限于物理胞外层宽 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mi>W</mi><mo>&#x0002B;</mo><mn>6002</mn></mrow></math> 的部分。内窗所占体积分数趋于 1，所有观测球的轨迹在完整区间 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>t</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math> 精确吻合。归档路径指名的原点和最近邻在每个正时刻严格开缝。有限参考标号到试样标号的双射在内窗精确实现这些读数；外层标号在试验开始时可以处在重新准备的位置。<a href="theorems.html?q=PopulationLabels">粒子双射</a> · <a href="theorems.html?q=PopulationDecision">整条序列</a> · <a href="theorems.html?q=PopulationReference">参考胞逐球计数</a></li>
+</ol>
+<h3>同样的球数和体积，怎样得到相反裁决</h3>
+<p>在上述<strong>同一物理尺寸</strong>上，用原见证半开胞中所有实际球心的初始坐标准备另一个试样，作精确周期延拓。该延拓确实饱和且无重叠。八维整数骨架的每个格点都出现。允许胞矩阵连续形变、体积逐时不增，保持所有周期副本之间的硬球约束，则保留的整个骨架只能作共同刚体运动。装饰球由原接触笼随骨架锁定。因此，每条可由这种逐坐标忠实试验覆盖的原见证可行路径均刚性；归档松动无法由这种试验重现。上面的另一种制样在球数、球径和胞体积相同的条件下，已重现该松动。两组试样之间没有给出在该体积预算内从一个初态连续制备另一个初态的运动。<a href="theorems.html?q=PopulationBackbone">原样制备的全骨架定理</a> · <a href="theorems.html?q=PopulationReport">同一尺寸下的比较</a></p>
+<h3>2003 年原意还缺哪条蕴含</h3>
+<p>2003 年原文把完整 FCC 列作严格堵塞实例，并排除非增体积的整体形变。原文所引的同年力学论文从指定的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 个球心出发，周期情形通过底层周期晶格描述整体形变。2025 年 Torquato 和 Kim 的脚注把有限群的集体重排与非增体积形变分别列出。2021 年的无缺陷版本另有前提。本报告针对 2003 年的饱和版本。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原猜想 §V.A</a> · <a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper275.pdf#page=3">所引力学论文 §2</a> · <a href="https://arxiv.org/html/2504.10310v2#S1">2025 年脚注</a> · <a href="https://arxiv.org/pdf/2103.14989#page=7">2021 年版本 §V</a></p>
+<p>同两位作者在 2007 年的隧道晶体研究中确实区分了外层制备的影响。文中报告，周期复制的隧道 FCC 在所做检验中可协同松动；将边界一层蜂窝层替换为完整三角层后，测试得到严格堵塞。作者指出该层对无限极限的密度没有贡献，同时分别给出两种样品的堵塞结果。这说明体密度极限相同可以伴随力学判定改变。那篇论文研究的隧道样品不饱和，且其制备操作改变胞内球数；这里的八维定理额外保持饱和与整胞球数。<a href="https://arxiv.org/pdf/0707.4263#page=15">Torquato 与 Stillinger 2007，§III.D–E</a></p>
+<p>要判原见证失败，足以证明在上述等球数试验里得到的这条局部精确极限，按原义确实是对<strong>同一无墙无限试样</strong>的允许形变。要由刚性一侧推出反例，足以证明每条原义允许的运动都能在初始骨架得到充分保留的试验中重现，或直接证明所有原义允许路径刚性。两条蕴含方向不同。现有文献对指定有限试样的规定和完整 FCC 基准，均未填上这个缺口。</p>
+<h2 id="sec-4">制样误差、边界松动与原见证的球窗方差</h2>
+<h3>等球数制样在起点已有可单独移动的球</h3>
+<p>前述证明了一列有限周期试样可用与整个原参考胞完全相同的球数，重现不断增大的内窗里每一个原标号的整条轨迹。现在对制样公式本身作了检查：可以选取同一列试样，使每份试样外层的一颗球与其余所有球及其周期副本的球心距离至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2000</mn></mrow></math>。冻结其余球，沿任意方向将这颗球移动至多 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2000</mn></mrow></math>，整段直线运动都保持无重叠。这颗球在试验开始时便可移动。原无限见证初始时每颗球都有接触，并且已有定理排除了任何有限球群的协同重排。<a href="theorems.html?q=PreparationCollar">外层球的坐标与间隙</a> · <a href="theorems.html?q=PreparationReport">同一列试样的联合定理</a></p>
+<p>这一差异来自构造中的坐标变换。设内层参考周期为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>，实际胞宽是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0002B;</mo><mn>12</mn></mrow></math>。选取所有坐标都等于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mn>3000</mn></mrow></math> 的整数骨架点；它在任意开关配置中都占据。半径 2 的邻域位于各坐标同时伸长的外层。该处每条短边都被同一个大于 1 的因子拉长，远处点的距离也不会缩短。所得松动发生在有限试样的外层。这里证明的是这一具体制样法的性质；是否存在一列初始时每颗球都被邻居卡住、同样饱和且同样能复现归档路径的试样，仍然开放。<a href="theorems.html?q=CollarModel">保留了全部初始坐标公式的制样定理</a> · <a href="theorems.html?q=PopulationModels">等球数选择</a></p>
+<p>在有限环面本身也可以做上述单球试验。选择一个有限标号，令它的所有周期副本同步作同一平移，其余标号全程固定；逐对无重叠和准确的周期复制律都已核验。<a href="theorems.html?q=PreparationCollar">有限环面上的单标号运动</a></p>
+<h3>所有能复现开缝的周期试样都必须有初始位置偏差</h3>
+<p>在任一相容的立方周期胞中，若对每个原始偶和整数格点，都能找到一颗实际球，其球心距离该格点不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>288</mn><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，则这些球组成同一个平移后的完整骨架。这个静态结论适用于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math>，无需给出标号配对、饱和性、其他球的数量或胞大小上界。唯一性由硬球分离给出。<a href="theorems.html?q=PreparationEnergy">周期格上的估计</a> · <a href="theorems.html?q=PreparationSites">从实际球心恢复整个骨架</a></p>
+<p>证明对参考接触向量 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> 的周期位移差求和。记 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>r</mi><mi>&#x000B7;</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>u</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math>。周期性给出 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>p</mi></msub><msub><mi>q</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>；不重叠给出 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn><msub><mi>q</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mo stretchy="false">&#x0007C;</mo><mi>u</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>u</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></math>。在有限环面上用根向量三角形作分部求和，得到与周期大小无关的离散 Korn 估计。它与上述两个关系合用，迫使足够小的纵向误差下每个接触位移差都为零。奇和格点上的零延拓只是求和工具。<a href="theorems.html?q=PeriodicKorn">有限环面 Korn 不等式</a> · <a href="theorems.html?q=PreparationLattice">平移是唯一可能位移</a></p>
+<p>完整 FCC 先给出校验，位置容差为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>864</mn></mrow></math>。随后允许胞形变、胞体积逐时不增、逐球连续，所有这类试验中可逼近的 FCC 路径都保持每对球的距离。八维容差为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2304</mn></mrow></math>。即使每个观测时刻、每对球、每个精度各用一份不同的试样，同样的条件也足以使原八维见证上的全部可行极限路径刚性。这里的 FCC 结论不需要三维最密堆积分类。它针对起点满足此容差的试验。<a href="theorems.html?q=PreparationMotion">全程与两球读数</a> · <a href="theorems.html?q=PreparationLimit">完整 FCC 与原见证的覆盖推论</a></p>
+<p>反过来，原点与指名的最近邻在归档路径的每个正时刻都有严格距离增量 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math>。只要在一个正时刻两处读数的位置误差之和小于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，并且在初始时两处读数各自距指定起点不超过 1，有限试样就必有一个原骨架格点距所有实际球心严格大于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2304</mn></mrow></math>。在等球数、内部精确吻合的试样列中，可把缺失的近邻选在同一物理胞的外层。此结论对一切满足上述读数的试样成立；外层必有可单独移动球的结论只针对已构造的那一列。<a href="theorems.html?q=PreparationLimit">必要偏差</a> · <a href="theorems.html?q=PreparationReport">定位到本胞外层</a></p>
+<h3>归档运动的正时刻确实能释放一颗球</h3>
+<p>对每个 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math>，原点的球与其他每颗球都有至少 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>T</mi></mrow></math> 的球心距离余量，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><msup><mn>10</mn><mrow><mn>24</mn></mrow></msup></mrow></math>。在该归档快照上冻结其余所有球，原点球可以在这个正半径球内独立移动；全程无重叠，且整个堆积仍饱和。归档路径可以先走到这个时刻，再做这一步。还有一个从恒等映射出发、对所有 Borel 材料区域保持 Lebesgue 体积的环境形变族实现这些球心轨迹。正时刻的状态确定不满足局部堵塞。从最初的原见证到达该状态，仍然使用了无穷多个球的准备运动。<a href="theorems.html?q=PreparationRelease">球心间隙与单球运动</a> · <a href="theorems.html?q=PreparationIsotopy">保体积的联合实现</a></p>
+<h3>真实的球窗方差不能检测这项制样差异</h3>
+<p>对固定球窗半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math>，以 Lebesgue 体积在整个物理周期胞内均匀选取窗心，允许球窗跨越周期面。已证明真实球数的任意阶矩都有界可测，所计算的平均确实等于整胞积分。对这一列有限试样，窗心处于内部好区域的体积分数趋于 1；其中每个窗在所有时刻看到的实际球心集合，都与当时的无限归档堆积完全一致。证明也排除了从外层额外进入窗口的未匹配球，使用的是内区饱和覆盖余量。<a href="theorems.html?q=PreparationObservation">窗口内双向吻合</a> · <a href="theorems.html?q=PreparationLebesgue">可测性及整胞积分</a></p>
+<p>归档位移在无穷远一致趋零，因为这条具体路径有已知的衰减和时间估计。对均匀窗心，相位恰好让某个半格点落在球窗边界上的概率为零。由此，大体积中的所有固定半径球窗矩在<strong>每个时刻</strong>都与原见证的初始极限相同。有限试样的方差趋于同一个 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，且对运动时刻一致。取先增大试样、后增大窗的极限，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>225</mn><msup><mi>R</mi><mn>8</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>4</mn><mi>&#x000B7;</mi><msup><mn>48</mn><mn>8</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math> 对 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x02265;</mo><mn>96</mn></mrow></math> 成立。还可选出一条共同的增大窗序列，使窗半径与胞边长之比趋零，而有限试样的实测方差在所有时刻仍至少为该下界的一半。一般运动的刚性证明并未预设共同时间模量。<a href="theorems.html?q=PreparationTail">无穷远与窗边界分析</a> · <a href="theorems.html?q=PreparationAverages">各阶矩</a> · <a href="theorems.html?q=PreparationBridge">方差、顺序极限及对角序列</a></p>
+<h3>文献依据与原猜想仍缺的判断</h3>
+<p>Torquato 2026 年综述在出版页的要点中归纳了按单份堆积构型研究几何结构的做法，其判定不依赖该构型出现的频率。本次对照说明了一个具体原因：等球数试样中能移动的边界球在单份构型里确实存在，即使整胞球窗计数的极限完全检测不到它。<a href="https://www.nature.com/articles/s42254-026-00925-w">2026 年综述要点</a></p>
+<p>Bezdek、Bezdek 与 Connelly 证明了 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math> 时 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>d</mi></msub></mrow></math> 对有限小重排的均匀稳定性，以及对子格的周期稳定性。这是以完整 FCC 校验“微小误差”问题的独立依据。2003 年原文参考文献 44 中的力学论文，把局部堵塞表述为冻结其他球后，每个球都不能平移。Torquato 2021 年的讨论也明确指出可自由移动的球影响对整个堆积的堵塞判定。2007 年两位作者在隧道晶体试验中曾报告，改变一个边界层可以改变堵塞判定，而该层对极限密度没有贡献。<a href="https://pi.math.cornell.edu/~connelly/pdf/10.1007_PL00009374.pdf#page=16">1998 年定理 2.9.1</a> · <a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper275.pdf#page=3">2003 年力学论文 §2</a> · <a href="https://arxiv.org/pdf/2103.14989#page=7">2021 年讨论 §V</a> · <a href="https://arxiv.org/pdf/0707.4263#page=15">2007 年边界层试验</a></p>
+<p>2003 年原猜想与 2025 年脚注没有给出从无墙无限形变到上述均匀制样容差的覆盖定理，也没有规定外层初始局部失稳的有限试样所产生的极限一定属于原义。要据刚性结论反驳原猜想，须取得对所有原义路径的覆盖，或直接证明其刚性；要据归档运动排除这份见证，则须证明它从最初构型出发的无限准备段按原义可行。凡只看等球数、饱和和极限球窗方差的判断，均不能弥合这里已量化的力学差异。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原文 §V.A</a> · <a href="https://arxiv.org/html/2504.10310v2#S1">2025 年严格堵塞脚注</a></p>
+<h2 id="sec-5">初始无松动球的等球数、保体积周期试验</h2>
+<h3>三种力学试验</h3>
+<div class="paper-table"><table>
+<thead>
+<tr>
+<th>起点上检验的运动</th>
+<th>新制样的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在有限环面上选择一个标号，同时移动它的全部周期副本，固定其余标号和胞</td>
+<td>唯一连续运动是静止。</td>
+</tr>
+<tr>
+<td>在完整的无限周期延拓中任选一个有限球群，固定所有其余物理球</td>
+<td>无论群的大小和位置，整个群都只能静止。</td>
+</tr>
+<tr>
+<td>固定周期胞，允许多个有限标号协同运动</td>
+<td>可以解堵。整张错位晶格层能滑动，真实的初始接触随之张开；全程无重叠且饱和。</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三行与第二行的量词不同。环面内只有有限多个标号，一个标号的改动在无限延拓中同步改变无穷多个副本。此次构造给出了实际接触上的区别。固定胞滑移是对同一起点的额外试验；用于精确重现 GitHub 轨迹的是下面的可变胞运动。<a href="theorems.html?q=SlipLock">有限球群的全程刚性</a> · <a href="theorems.html?q=SlipLocal">有限环面单球检验</a> · <a href="theorems.html?q=SlipFixed">同一起点的固定胞解堵</a></p>
+<h3>错位层如何既卡住每颗球，又容许整层滑动</h3>
+<p>取最近邻球心距离为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>，沿第八个坐标把整数骨架写成七维 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>7</mn></msub></mrow></math> 层的堆叠，相邻整数层相距 1。在远处边界选一张整数层，把它水平平移 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x02212;</mo><msub><mi>e</mi><mn>1</mn></msub></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>5</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>1</mn></msub></mrow></math> 指第一个水平坐标轴的单位向量。删去紧邻两侧的半整数装饰层。由于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>c</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，边界处产生水平分量为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><mi>c</mi></mrow></math>、轴向分量为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><mn>1</mn></mrow></math> 的真正球面接触。每个整数层仍有完整的层内接触；保留下来的半整数球仍有来自上下两张普通整数层的接触笼。<a href="theorems.html?q=SlipSheet">界面的几何</a> · <a href="theorems.html?q=SlipSource">真实标号和相邻接触</a> · <a href="theorems.html?q=SlipCage">接触链证明</a></p>
+<p>对有限球群的证明先考察有限支撑的一阶位移。在每条层内接触直线上，位移沿根向量的投影单调，并在两端为零；七个水平分量因而全为零。跨层接触随后迫使竖直速度沿向上的接触链单调。若有正速度，取有限支撑内具有正速度的最高层便有矛盾；负速度取最低层。八维半整数球的接触笼最后消去它们的速度。再用有限维孤立性和时间区间连通性推出真实连续路径的全程刚性，路径本身无须可微，球群外没有固定墙。<a href="theorems.html?q=SlipFinite">一阶到全程</a> · <a href="theorems.html?q=SlipLock">装饰球与同一制样</a></p>
+<p>滑动时，错位层可以增大斜接触的水平分量，使相邻层之间有容纳整体调整的余量。在实作的周期试验中，分别控制同胞普通球对、穿过周期面的副本、错位层内球对及斜界面球对。七维层有显式覆盖半径估计，两张斜接触层在接缝内也有严格覆盖余量；整个初始试样的覆盖半径至多 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7</mn><mo>&#x0002F;</mo><mn>5</mn><mo>&#x0003C;</mo><msqrt><mn>2</mn></msqrt></mrow></math>。这些余量在整个有限运动中仍足以保证饱和。<a href="theorems.html?q=SlipCross">全体周期副本的无重叠</a> · <a href="theorems.html?q=SlipCover">接缝和全空间的覆盖</a> · <a href="theorems.html?q=SlipIsochoric">运动中的覆盖</a></p>
+<h3>同一份原见证、同样的有限球数和实际体积</h3>
+<p>取原参考立方胞边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>6</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>。两张被删的半整数层合计恰有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mn>7</mn></msup></mrow></math> 颗装饰球，每关闭一个适当的开关恰好净补回 15 颗球。利用同一原见证已经证明的正开关密度，在一列相容尺寸的外层可以准确补齐总数；观测区的开关表原样保留。所有参考球与有限周期标号之间有一份贯穿全程的双射，它在内窗中将每一颗球匹配到原轨迹上的同一位置。外层厚度与胞边长无关，内窗所占体积分数趋于 1。样本尺寸和所选开关是存在性结论，构造没有另选一个随机八维见证。<a href="theorems.html?q=SlipInventory">开关的精确代价</a> · <a href="theorems.html?q=SlipCount">两层计数</a> · <a href="theorems.html?q=SlipBalance">补偿与内窗</a> · <a href="theorems.html?q=SlipCertificate">全标号对应</a></p>
+<p>七个切向周期边长从 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> 变到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0002B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，轴向边长取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>P</mi><msup><mo stretchy="false">&#x00029;</mo><mn>7</mn></msup></mrow></math>。这里 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math>，在每个正时刻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math>。故每一时刻的<strong>实际周期胞体积恰等于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mn>8</mn></msup></mrow></math></strong>。轴向修正只增加需要打开的层间距，在内窗中不改变任何应匹配的球心。有限试验有真实的均匀胞应变；当胞增大时其相对胞矩阵趋于恒等，即使随尺寸改变观测时刻也如此。整个论证都没有为一般无墙运动预设共同时间模量。<a href="theorems.html?q=SlipExact">精确保体积</a> · <a href="theorems.html?q=SlipCertificate">应变极限</a></p>
+<p>在同一列有限试样中，原点及归档指定的最近邻由同一对标号跟踪，初始距离平方为 2，此后每个正时刻都严格大于 2。对实际形变后的一整个矩形胞均匀取窗心，允许球窗跨周期面。对每个固定球窗半径，实测球数方差在所有运动时刻一致趋于原见证的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。也可以选一条共同的增大窗序列，使窗半径相对胞边长趋于零，方差仍然至少是正的常数乘 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mn>8</mn></msup></mrow></math>。此处区分了先取大胞的极限和单个固定周期堆积的大窗极限。<a href="theorems.html?q=SlipStatistics">实际积分区域与方差</a> · <a href="theorems.html?q=SlipReport">指定两球和增大窗序列</a></p>
+<h3>完整 FCC 与原文所缺的蕴含</h3>
+<p>2003 年原文要求饱和、严格堵塞，并把完整 FCC 列为基准。其参考文献 44 将严格堵塞建立在集体堵塞之上，并用对给定系统边界的均匀、体积不增形变说明附加条件。2004 年有限算法分别讨论有限球群被邻居卡住和周期副本服从同一胞矩阵的条件。2025 年脚注仍区分有限群重排与体积不增的变形。2021 年把无缺陷写入另一版本；本试验没有把这一附加条件并入 2003 年的饱和版本。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原文 §V.A</a> · <a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper275.pdf#page=3">参考文献 44 的力学定义</a> · <a href="https://pi.math.cornell.edu/~connelly/pdf/10.1016_j.jcp.2003.11.022.pdf#page=5">2004 年 §§2.3–2.6</a> · <a href="https://arxiv.org/html/2504.10310v2#S1">2025 年脚注</a> · <a href="https://arxiv.org/pdf/2103.14989#page=7">2021 年讨论 §V</a></p>
+<p>因此，可以排除“旧试验只因边界有一颗可单独移动的球才成功”的解释。要从新试验判定原见证失败，仍须说明允许远处初始坐标重新配准的这种局部极限，按原义确实算对同一份无墙无限试样施加形变。忠实保留整个初始骨架的精确试验仍给出相反裁决；要据此宣告原猜想的反例，则须证明它们覆盖全部原义路径。现在更强且不同的问题是，若要求每份有限<strong>环面</strong>的整个标号系统在固定周期下也集体堵塞，是否还可能只通过允许胞形变而重现同一轨迹。本构造已证明具有固定胞滑移，因而没有解决这一更强的问题。<a href="theorems.html?q=SlipCertificate">两种制样的相反裁决</a> · <a href="https://arxiv.org/pdf/1301.0664#page=3">周期堵塞与其子周期的定义</a></p>
+<p>后续的单接缝试样已经证明指定固定周期下的整胞刚性，并在实际胞体积恒定时重现同一开缝。它采用不同的初始周期向量。单接缝试验</p>
+<h2 id="sec-6">固定整个周期胞之后，仍能在等体积变胞中重现原松动</h2>
+<h3>改变了什么</h3>
+<p>取边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>6</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>，在七个切向坐标中令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>。初始胞的前七个生成向量是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><msub><mi>e</mi><mi>i</mi></msub></mrow></math>，最后一个是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mi>g</mi><mo>&#x0002F;</mo><mn>7</mn><mo>&#x0002C;</mo><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。选择初始斜胞是本构造的额外自由度。两端按这一切向位移相接，胞内保留各整数骨架层，删除穿越唯一接缝的一层半整数装饰球。该层恰有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mn>7</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math> 颗球。在远处更换开关，补回恰好相同的粒子数。每个试样的标号数都等于 GitHub 原见证在同尺寸半开立方窗中的实际粒子数。<a href="theorems.html?q=FaultCrystal">周期坐标</a> · <a href="theorems.html?q=FaultCount">单层计数</a> · <a href="theorems.html?q=FaultBalance">等球数补偿</a></p>
+<p>固定上述周期后，接缝上七组斜向真实接触与普通各层之间的七组真实接触具有相同的向量和。周期求和先把相应的一侧接触速度不等式变成等式。普通层中再结合反向接触和经过实际装饰球的对角线约束，逐层锁住剩下的滑移分量。整胞只有一条特殊接缝，其滑移也由绕胞一周的闭合关系锁住。最后通过有限维配置空间中的局部孤立性推广到任意连续路径。有限试样的路径没有速度可微假设。对无限周期延拓中的任意有限球群，另有其余球固定时的刚性证明。<a href="theorems.html?q=FaultContacts">接触与斜向约束</a> · <a href="theorems.html?q=FaultTorus">整胞一阶刚性</a> · <a href="theorems.html?q=FaultExact">连续路径刚性</a> · <a href="theorems.html?q=FaultFinite">有限球群</a></p>
+<h3>变胞试验重现的运动</h3>
+<p>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math> 为证明中选定的参数。七个水平周期伸长到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0002B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，最后一个周期向量的水平分量为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>7</mn><mo>&#x0002B;</mo><mn>24</mn><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>g</mi></mrow></math>，法向分量为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>P</mi><msup><mo stretchy="false">&#x00029;</mo><mn>7</mn></msup></mrow></math>。实际生成矩阵的行列式全程是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mn>8</mn></msup></mrow></math>。每个周期代表球按原归档运动公式移动，其余副本按当时的周期向量平移。全部球对和所有周期副本的分离距离全程至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。每个空间位置与某个球心的距离始终严格小于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>，因此试样全程饱和。没有引入固定墙，也没有对一般无墙运动施加共同时间模量。<a href="theorems.html?q=FaultPairs">全体球对</a> · <a href="theorems.html?q=FaultMotion">全程饱和</a> · <a href="theorems.html?q=FaultMatrix">生成矩阵、体积与轨迹连续性</a></p>
+<p>存在厚度有共同上界的一列外层。内窗中的初始占位双向匹配，所有内部标号精确跟随同一份原见证的轨迹，匹配窗体积与初始胞体积之比趋于一。原见证有一对固定球，初始距离平方为 2，每个正时刻距离平方严格大于 2；任意大的这些试样都能跟踪同一对球。这里的“等体积”测量有限周期胞的实际体积。原无限堆积的材料窗体积是另一项检验。<a href="theorems.html?q=FaultObservation">双向轨迹对应</a> · <a href="theorems.html?q=FaultReport">固定球对与体积分数</a></p>
+<h3>FCC 校验与 2003 年原猜想</h3>
+<p>完整 FCC 在同轴分层的直接检验中具有离散的切向配准。若相邻层的法向间距至多为原间距、各球不重叠，则间距等于原间距，连续路径只能保持配准。一般三维周期试样的校验还可用 FCC 参考窗的球数和体积。三维最密上界迫使试样在每个时刻达到等号；周期 Barlow 等号分类和连续性随即把标号间距离锁住。两项最密结论是三维推论的显式输入。八维构造独立于这两项输入。<a href="theorems.html?q=SlipFCC">沿层直接校验</a> · <a href="theorems.html?q=PopulationInventory">等球数三维推论</a> · <a href="https://preprint.math.uni-hamburg.de/public/papers/hbm/hbm482.pdf#page=15">Cohn 等 §5.1 对周期等号情形的陈述</a></p>
+<p>2003 年原文把完整 FCC 列作严格堵塞的例子。2025 年脚注把有限子集的集体重排和保持不重叠的体积不增形变列为两项。两篇文献都没有给出从待判定的无墙非周期无限试样，到这里采用的局部精确、远端可重新配准的周期试样的等价定理。对于固定种类的周期试验，保持指定周期与考察其每个有限指数子格，有不同的量词。本节的整胞刚性适用于给定的基本周期。后续检验已构造固定双倍超胞的解堵，并在其中精确重现同一份原归档路径。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原文 §V.A</a> · <a href="https://arxiv.org/html/2504.10310v2">2025 年 §2.1 脚注 §</a> · <a href="https://arxiv.org/pdf/1301.0664#page=3">Connelly、Shen 与 Smith §2</a> · 固定超胞的后续证明</p>
+<p>据此，固定试样周期后存在未锁紧的集体位移，已经不能解释这列等体积试验为何成功。如果原义接受这种远端可改变初始配准的极限，原见证的固定框架松动就使它失去严格堵塞资格。如果原义只接受保留全部初始参考骨架的试验，则已有定理给出被那些试验覆盖的可行路径的刚性。从历史定义推出哪一种覆盖关系，仍没有证明。试样的接缝属于有限制样，GitHub 原见证没有被替换成新的八维无限反例。<a href="theorems.html?q=PopulationDecision">完整保留初始骨架的检验</a> · <a href="theorems.html?q=D8VolumeAudit">原松动</a></p>
+<h2 id="sec-7">同一份八维松动在固定超胞中的全程重现</h2>
+<h3>结果</h3>
+<p>固定 GitHub 提交 <code>1c056359822bc72678e7d2a36a72742518d62c70</code> 使用的八维堆积和归档运动。任给一个有界立方观测窗和一个最小试样尺寸，都存在更大的有限周期试样，使该窗中每一颗原球的完整轨迹得到精确重现。窗内的起始占位双向相同。周期向量自始至终固定，全体球和所有周期副本在所有时刻都不重叠，整个周期堆积在所有时刻都饱和。试样可沿最后一个生成向量取任意整数倍 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>，双倍已足够。原见证中指定的一对接触球在每个正时刻开缝。<a href="theorems.html?q=ConeDecision">全程对应与同一对球</a> · <a href="theorems.html?q=ConePacking">几何试样与周期副本</a></p>
+<p>上轮的试样在指定的八个基本周期都固定时只能共同平移。这次取该试样在空间中同样的初始重复排布，再允许相邻的两个重复胞内标号分别移动。它立即有一个简单运动，能把一条接缝接触的距离平方从 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math> 变成 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>8</mn><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002F;</mo><mn>1000</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math>。这条接缝运动在中央层块中处处静止。要跟踪 GitHub 原路径在中央的开缝，还须把原路径与远端运动接起来；联合定理包含这一步。<a href="theorems.html?q=FaultExact">基本胞刚性</a> · <a href="theorems.html?q=FaultSlabPath">接缝开缝公式</a> · <a href="theorems.html?q=ConeCoverage">完整轨迹拼接</a></p>
+<h3>在什么意义下是同一份试样</h3>
+<p>基本胞的七个水平生成向量是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><msub><mi>e</mi><mi>i</mi></msub></mrow></math>。最后一个是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mi>g</mi><mo>&#x0002F;</mo><mn>7</mn><mo>&#x0002C;</mo><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>。放大 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math> 倍指把这最后一个向量乘以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math>，平移格的指数恰为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math>。超胞体积每一时刻都等于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><msup><mi>P</mi><mn>8</mn></msup></mrow></math>，其中的独立球数恰为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mi>N</mi></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 是 GitHub 原见证在边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> 的半开参考立方窗中的实际球数。这里没有把 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mi>N</mi></mrow></math> 等同于原非周期见证在一个纵向加长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math> 倍的独立观测窗中的实测球数。外层仍使用上轮的远端配准和单接缝。有限试样的堵塞等级与原非周期堆积的堵塞等级须分别判定。<a href="theorems.html?q=ConeSample">超胞标号双射、真实生成矩阵与体积</a> · <a href="theorems.html?q=FaultReport">基本胞的真实粒子数</a></p>
+<p>给定任意位置误差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math>，还可选一份更大试样，使一个完整代表超胞中的<strong>每个标号在所有时刻</strong>与“把原归档公式作用到该标号自己的实际起点”相差小于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math>。这项误差估计包括改动过的远端配准区域。对预先给定的中心观测窗，另有更强的结论，原见证的球与试样的球全程逐一精确匹配。远处试样新增的位置只参与公式误差估计，其原始占位没有被认定为 GitHub 的原始占位。<a href="theorems.html?q=ConeAccuracy">整胞一致位置误差</a></p>
+<h3>为什么周期固定还可以解堵</h3>
+<p>八维坐标记为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>x</mi><mn>7</mn></msub><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math>，球心最近距离取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。在选中的基本胞内，保留满足下式的全部球，并逐球照原轨迹运动。</p>
+<div class="paper-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mn>6</mn><mo stretchy="false">&#x0007C;</mo><mi>z</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mi>P</mi><mo>&#x0002F;</mo><mn>3</mn><mspace width="2em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>同一选中基本胞中，区域外上半部和下半部的球分别沿法向移动 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> 和 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>B</mi></mrow></math>。其余基本胞整体沿 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> 移动 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math>。运动在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math> 倍超胞中重复。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> 和 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> 取决于这个有限试样中靠近交界的有限标号在当时的最大位移 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math>，具体取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><mn>4</mn><msqrt><mi>e</mi></msqrt></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>4</mn><msqrt><mi>B</mi></msqrt></mrow></math>。有限个连续函数的最大值连续，随基本胞大小可以改变。证明对无限集合中的球只使用逐球的时间连续性。<a href="theorems.html?q=ConeClock">有限试样中的时间参数</a></p>
+<p>两个地方需要额外的间隙。首先，在原轨迹和法向平移的交界，若两颗邻球的原高度不同，半格结构使高度差至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math>。倾斜分界保证区域外球沿远离另一球的法向移动；原高度相同时，法向移动也使距离平方增加 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>B</mi><mn>2</mn></msup></mrow></math>。这些间隙足以容纳保留区邻球至多 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math> 的位移。其次，在跨越周期接缝的两整数层之间，七个切向分量与法向位移配合，使最近球对的距离平方至少增加 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><msup><mi>s</mi><mn>2</mn></msup></mrow></math>。这又足以吸收外层法向平移。初始覆盖半径至多为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7</mn><mo>&#x0002F;</mo><mn>5</mn></mrow></math>，全程位移余量保证覆盖半径严格小于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。<a href="theorems.html?q=ConeRegion">斜面与交界估计</a> · <a href="theorems.html?q=ConeHorizontal">同层块与横向周期面</a> · <a href="theorems.html?q=ConePacking">纵向接缝</a> · <a href="theorems.html?q=ConeCoverage">全程饱和</a></p>
+<h3>可逼近性的量词</h3>
+<p>一般定理从原堆积上的运动出发。设每颗球从原位出发并沿连续路径移动，任意两个球始终不重叠。假设位移在全程至多为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>250</mn></mrow></math>，且存在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math>，使初始位置距原点至少 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> 的球在所有时刻位移至多为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>24</mn></mrow></msup></mrow></math>。于是上述精确有限试验存在。特别地，若全部位移本就不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>24</mn></mrow></msup></mrow></math>，则无需任何空间衰减条件。这两个数是拼接证明中的充分界限。原归档运动满足第一项和全程一致的空间尾部衰减，因此它的整条路径都适用。一般定理没有把有限可逼近性写成运动的准入条件，也没有假定无穷多条接触长度有共同时间模量。逐时 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 的量词比全程固定一个外半径弱；对于不满足上述充分条件的其他运动，定理没有作一般性裁决。<a href="theorems.html?q=ConeCoverage">运动假设</a> · <a href="theorems.html?q=ConeDecision">一般覆盖与原路径代入</a></p>
+<h3>FCC 校验和历史解释</h3>
+<p>对完整的三维 FCC 初始几何，任取有限指数周期子格，甚至允许胞矩阵连续变化且体积不增，所有球对的距离仍恒定。这条证明直接在 FCC 全部格点上进行。对于也允许重新制备远处初始球心、同时保持 FCC 参考球数和实际超胞体积的检验，任一有限试样的密度都恰为 FCC 密度。周期最密堆积的 Barlow 等号分类给出离散的平方距离集合，连续运动只能保持每一对距离。联合导出中，后项的三维等号分类保留为显式文献前提，直接的完整格点结论和八维覆盖定理均独立于该前提。<a href="theorems.html?q=SupercellFCC">完整 FCC 全部有限指数周期</a> · <a href="theorems.html?q=ConeCalibration">同一固定超胞检验的三维与八维结论</a> · <a href="https://preprint.math.uni-hamburg.de/public/papers/hbm/hbm482.pdf#page=15">Cohn 等 §5.1</a></p>
+<p>2003 年原文提出饱和、严格堵塞的无限等球堆积应当超均匀，并列出 FCC 基准。其参考文献 44 用给定边界的均匀、体积不增形变定义严格堵塞的附加要求。Donev 等的有限周期算法明确规定同一标号的周期副本怎样随胞矩阵运动。Connelly、Shen 和 Smith 又区分了指定周期的集体堵塞和每个有限指数子格下都堵塞。因此放大周期后检验同一重复排布有独立依据。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原猜想，第 17 页</a> · <a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper275.pdf#page=3">参考文献 44，§2</a> · <a href="https://pi.math.cornell.edu/~connelly/pdf/10.1016_j.jcp.2003.11.022.pdf#page=8">Donev 等 §2.6</a> · <a href="https://arxiv.org/pdf/1301.0664#page=3">Connelly、Shen 和 Smith §2</a></p>
+<p>2007 年 Torquato 和 Stillinger 报告过边界一层的制备会影响隧道晶体的力学检验，尽管它对极限密度没有贡献。2021 年的自由体积讨论另行考察无缺陷条件。2025 年 Torquato 和 Kim 的脚注仍列出有限子集集体重排及体积不增形变两项。所核对的文本均未规定，改变一列周期试样的远端初始配准后，只要中心逐球匹配，就必须把极限认作同一非周期无限材料的合法解堵。<a href="https://arxiv.org/pdf/0707.4263">2007 年 §III</a> · <a href="https://arxiv.org/pdf/2103.14989#page=7">2021 年 §V</a> · <a href="https://arxiv.org/html/2504.10310v2">2025 年脚注 §</a></p>
+<p>若采用这项允许远端重新配准的极限原则，GitHub 原见证的固定框架 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 路径算作解堵，该见证不能反驳原猜想。若要求准确保留整个参考骨架，已有定理证明被那类试验覆盖的路径都刚性，并排除此 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 路径。要在后一解释下主张原猜想的反例，仍须证明全部原义允许路径都受到该刚性定理约束。上文测量的是固定周期格的物理体积；无墙原见证的大材料窗体积属于另一项判据。<a href="theorems.html?q=ConeDecision">两种覆盖的相反裁决</a> · <a href="theorems.html?q=PopulationDecision">保留原骨架的刚性结论</a></p>
+<p>后续采用沿坐标轴的固定长方体，直接保留整个原始窗口的实际球数，并检验了周期装饰八维晶体。这一同维对照给出对上述极限原则的具体反检验。完整结果</p>
+<h2 id="sec-8">整胞球数、实际标号与八维周期晶体对照</h2>
+<h3>这次判定了什么</h3>
+<p>对提交 <code>1c056359822bc72678e7d2a36a72742518d62c70</code> 中同一份非周期 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 见证，固定框架 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mn>0</mn></msub></mrow></math> 路径可以在一列普通矩形周期胞中重现。每个试样的所有周期向量全程固定，球数恰好等于<strong>原见证在同一个完整长方体内的实际球数</strong>。任给一个有界中心窗，窗内每个原标号全程精确匹配，起始占位的对应是双向的。指定的原点和近邻在每个正时刻开缝。所有球对与所有周期副本全程无重叠，试样全程饱和。在起始试样的无限周期延拓中，固定其余球时，任意有限球群都不能重排。<a href="theorems.html?q=RectWitness">原轨迹与指定球对</a> · <a href="theorems.html?q=RectFinite">有限球群</a> · <a href="theorems.html?q=RectVerdict">联合定理</a></p>
+<p><strong>这样的有限重现不能直接判定原义。</strong> 对照试验发现，同一规则也会接受一类八维周期晶体的开缝轨迹，而对那些晶体的真实初始坐标进行文献中的周期力学检验时，任取有限指数子格，即使允许周期胞发生体积不增的形变，也只能作刚体运动。三维 FCC 和八维最密晶格 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mn>8</mn></msub></mrow></math> 都未能检出这项差异。<a href="theorems.html?q=PeriodicControl">周期材料的刚性</a> · <a href="theorems.html?q=RectVerdict">周期对照与不能成立的普遍推论</a></p>
+<h3>整胞球数如何核对</h3>
+<p>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>6</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>。有限试验的物理窗口为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>P</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>P</mi><mo>&#x0002F;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>7</mn></msup><mi>&#x000D7;</mi><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>P</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>H</mi><mi>P</mi><mo>&#x02212;</mo><mi>P</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math> 可以是任意预先指定的正整数。八个生成向量沿坐标轴，前七个长度为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>，最后一个为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mi>P</mi></mrow></math>，实际体积全程是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><msup><mi>P</mi><mn>8</mn></msup></mrow></math>。对这个窗口中的原球心直接计数，再逐时对试样的实际球心计数，二者严格相等。半开边界使每类周期副本在每一时刻恰有一个代表，允许标号穿过胞面。<a href="theorems.html?q=RectDomain">窗口分解与原始占位</a> · <a href="theorems.html?q=RectMeasure">逐时计数与实际生成矩阵</a></p>
+<p>试样使用带有两侧接缝的错位整数层，中央运动沿斜面与远端的微移拼接。这是对前述斜胞试样的另一种制备。加长窗口中各段从原开关表相应位置取材，远处各段的开关数可以不同。在固定厚度的外层内调节开关，补偿接缝两侧移去的装饰球。各段的球数一起平衡，因而适用于原非周期见证中相邻段球数不同的情形。用多个同样小胞的球数相乘不会处理这个问题。<a href="theorems.html?q=RectBudget">整胞补偿</a> · <a href="theorems.html?q=RectGluing">跨接缝的球对与覆盖</a></p>
+<p>定理先给定中心窗 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math>、轨迹误差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math>、例外比例 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math> 和最小试样尺寸，再选同一个试样满足全部条件。整胞的原球和试样标号之间存在<strong>一个固定双射</strong>。少于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> 比例的原球可列为例外，其余球初始坐标完全相同，并且全程轨迹误差小于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math>。中心窗中两条轨迹精确相等。另对包括远端在内的每个代表标号，试样轨迹与“把归档公式作用在它自己的实际起点”之间的误差也可全程小于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math>。例外标号的原初坐标不受前一项逐球误差承诺约束。<a href="theorems.html?q=RectLabels">材料标号与例外数上界</a> · <a href="theorems.html?q=RectRegistration">同一试样同时满足的量词</a></p>
+<p>远端改动可以用最近球心距离检测。任何以上述矩形周期、在半径至少为 2 的中心窗重现归档开缝的精确试样，都在该<strong>实际参考胞内</strong>漏掉至少一个原骨架位置，到它最近的初始试样球心距离大于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2304</mn></mrow></math>。相反，若要求每个原骨架位置在起点都能在此距离内找到试样球心，那么任何由这样的试样覆盖的原义候选可行路径都保持全部球对距离。这里甚至不要求事先给出匹配双射。在本次构造中，单个错位平面上已有至少 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x0002F;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>7</mn></msup></mrow></math> 个原球位置与所有初始试样球心相距至少 1；这个表面阶下界只针对所构造的试样。<a href="theorems.html?q=RectObstruction">对任意试样的必要间隙</a> · <a href="theorems.html?q=RectStrong">显微尺度全覆盖时的刚性</a> · <a href="theorems.html?q=RectSurface">本构造中受影响的球数</a></p>
+<h3>为什么还要检验另一种八维晶体</h3>
+<p>四个对照采用相同的最近邻距离 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。“重新制备”一栏允许在远端改变初始排布，同时要求上文的整胞球数、刚性有限球群、逐球匹配与例外比例条件。“真实周期”一栏使用给定晶体自身的初始排布和周期复制律。</p>
+<div class="paper-table"><table>
+<thead>
+<tr>
+<th>初始材料</th>
+<th>真实周期力学检验</th>
+<th>远端重新制备的固定胞检验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整三维 FCC</td>
+<td>任意有限指数周期、体积不增时刚性</td>
+<td>保持整胞球数与体积迫使三维试样处于最密等号情形，连续运动保持距离</td>
+</tr>
+<tr>
+<td>完整 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mn>8</mn></msub></mrow></math>，所有开关关闭</td>
+<td>完整骨架与装饰球受周期刚性约束</td>
+<td>八维周期最密等号分类排除开缝</td>
+</tr>
+<tr>
+<td>周期装饰 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math>，一个周期中至少有一个开关开启</td>
+<td>所有有限指数子格上刚性</td>
+<td>接受归档开缝，即使绝大多数球的初始坐标都要精确匹配</td>
+</tr>
+<tr>
+<td>GitHub 的非周期原见证</td>
+<td>未给出能代表其全部无墙形变的周期复制律</td>
+<td>接受同一份原见证的完整归档路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>周期对照没有换成随机见证。对任何满足 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002B;</mo><mi>q</mi><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></math> 的开关表，只要有一个开关开启，就有正的空间下密度，可为远端制备提供足够的补偿位置。其真实周期试验中，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mn>8</mn></msub></mrow></math> 骨架在有限商上刚性，受笼架约束的装饰球随骨架运动。上述两项相反结果都是对<strong>同一个周期起点</strong>、<strong>同一条归档运动公式</strong>的判定。特别地，在每个奇数边长 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> 的开关周期里只开启一处，物理胞边长为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mi>q</mi></mrow></math>，球数恰为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>6</mn><mi>q</mi><msup><mo stretchy="false">&#x00029;</mo><mn>8</mn></msup><mo>&#x02212;</mo><mn>15</mn></mrow></math>。局部替换的占比可以任意低，这个差异仍然存在。<a href="theorems.html?q=PeriodicMasks">周期掩码的结论</a> · <a href="theorems.html?q=RectCrystal">稀疏开关的精确球数</a></p>
+<p>完整 FCC 在自身初始格点上的刚性、正密度开关的有限重现、周期装饰晶体在自身格点上的刚性，均不依赖最密堆积分类。对允许远端重制的三维和八维最密对照，Lean 定理分别显式列入周期 Barlow 等号分类和 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mn>8</mn></msub></mrow></math> 的周期最密唯一性；两个文献输入均未在本工程中重新形式化。在这些输入下，周期表的全部开关都关闭时，归档路径通不过此重制试验；有开关开启时可以通过。<a href="theorems.html?q=SupercellFCC">FCC 直接校验</a> · <a href="theorems.html?q=RectVerdict">八维分类与联合定理</a> · <a href="https://preprint.math.uni-hamburg.de/public/papers/hbm/hbm482.pdf#page=15">三维周期 Barlow 分类 §5.1</a> · <a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v185-n3-p07-p.pdf#page=2">Viazovska 的八维最密唯一性说明</a></p>
+<h3>对 2003 年原猜想的含义</h3>
+<p>2003 年原文要求严格堵塞、饱和、无限等球，并列出完整 FCC。所引用的力学论文强调给定边界和均匀的体积不增形变。Donev 等在周期检验中规定一个标号的所有副本遵守同一胞矩阵。Connelly、Shen 和 Smith 明确区分指定周期与所有有限指数子格上的严格堵塞。这些文本为检验晶体自身以及真实超胞提供依据。2007 年隧道晶体工作还报告过改变一个边界层会影响力学检验，尽管它不改变极限密度。<a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper276.pdf#page=17">2003 年原文，第 17 页</a> · <a href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper275.pdf#page=3">参考文献 44，§2</a> · <a href="https://pi.math.cornell.edu/~connelly/pdf/10.1016_j.jcp.2003.11.022.pdf#page=8">有限周期算法 §2.6</a> · <a href="https://arxiv.org/pdf/1301.0664#page=3">一致周期严格堵塞 §2</a> · <a href="https://arxiv.org/pdf/0707.4263">隧道晶体的边界层试验</a></p>
+<p>2021 年的自由体积讨论指出饱和可以容许某些缺陷，并另提无缺陷的版本。2025 年的脚注仍分别排除有限球群的集体重排和保持不重叠的体积不增形变。本研究没有替这些文章补入对远端制备的约定，也没有判定本原见证符合 2021 年版本的无缺陷条件。<a href="https://arxiv.org/pdf/2103.14989#page=7">2021 年 §V</a> · <a href="https://arxiv.org/html/2504.10310v2">2025 年脚注 §</a></p>
+<p>现在可以排除一个具体推论：若一条普遍规则既要保留上述周期装饰晶体的真实周期刚性，又要仅凭这种高精度有限重现认定任意原材料已经解堵，两项要求彼此矛盾。对 GitHub 原见证，仍须给出<strong>非周期材料的准入原则</strong>，说明哪些初始远场改动等价于对同一试样施加形变。坚持显微尺度的全骨架覆盖可以推出刚性，但尚未从原文推出它是所有允许路径的必要条件。故原见证作为 2003 年无条件反例仍未成立。这里没有假定有限可逼近性，也没有为无限多条接触边预设共同时间模量。<a href="theorems.html?q=RectVerdict">矛盾定理</a> · <a href="theorems.html?q=RectStrong">刚性所需覆盖的精确表述</a></p>
+<nav class="companion-nav" aria-label="证明附册"><a href="./">论文正文</a> · <a href="theorems.html">声明索引</a> · <a href="topology.html">上一册</a> · <a href="coverage.html">下一册</a></nav>
+    </div>
+
+  </div>
+
+</article>
+</section>
+
+          <aside id="sidebar">
+
+
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/bilibili/" rel="tag">bilibili</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/bilibili-shorten-link/" rel="tag">bilibili shorten-link</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/c-sort-algorithm/" rel="tag">c++ sort algorithm</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo-GitHub-pages/" rel="tag">hexo GitHub-pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/linux/" rel="tag">linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/live/" rel="tag">live</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/pixel-oem-unlock/" rel="tag">pixel oem unlock</a></li></ul>
+    </div>
+  </div>
+
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/bilibili/" style="font-size: 10px;">bilibili</a> <a href="/tags/bilibili-shorten-link/" style="font-size: 10px;">bilibili shorten-link</a> <a href="/tags/c-sort-algorithm/" style="font-size: 10px;">c++ sort algorithm</a> <a href="/tags/hexo-GitHub-pages/" style="font-size: 10px;">hexo GitHub-pages</a> <a href="/tags/linux/" style="font-size: 20px;">linux</a> <a href="/tags/live/" style="font-size: 10px;">live</a> <a href="/tags/pixel-oem-unlock/" style="font-size: 10px;">pixel oem unlock</a>
+    </div>
+  </div>
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/04/">April 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/03/">March 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/01/">January 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">December 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/11/">November 2022</a></li></ul>
+    </div>
+  </div>
+
+
+
+
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+          <li><a href="/2026/11/29/torquato-stillinger-wall-free-jamming/">无墙无限等球堆积的严格堵塞：D₈ 与 FCC 的形式化检验</a></li>
+
+          <li>
+            <a href="/2023/04/16/mergesort/">mergesort</a>
+          </li>
+
+          <li>
+            <a href="/2023/03/19/bilibili-shorten-link-tracker-remover/">bilibili-shorten-link-tracker-remover</a>
+          </li>
+
+          <li>
+            <a href="/2023/01/02/pixel6a-unlock-oem/">pixel6a-unlock-oem</a>
+          </li>
+
+          <li>
+            <a href="/2022/12/27/live-test/">live-test</a>
+          </li>
+
+          <li>
+            <a href="/2022/12/16/bilibili-bv-and-av-convert/">bilibili-bv-and-av-convert</a>
+          </li>
+
+      </ul>
+    </div>
+  </div>
+
+
+</aside>
+
+      </div>
+      <footer id="footer">
+
+  <div class="outer">
+    <div id="footer-info" class="inner">
+
+      &copy; 2024 yiheng233<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+
+    <a href="/" class="mobile-nav-link">Home</a>
+
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+
+</nav>
+
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
